@@ -1,5 +1,18 @@
 export type StoreKey = 'postgres' | 'mongo' | 'qdrant';
 
+export interface PageLocation {
+  protocol: string;
+  hostname: string;
+}
+
+/** The live APIs only exist on the visitor's machine, so the hosted copy must not call them. */
+export function canUseLiveApis(location: PageLocation): boolean {
+  return (
+    location.protocol === 'http:' &&
+    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+  );
+}
+
 export interface StoreInfo {
   key: StoreKey;
   name: string;

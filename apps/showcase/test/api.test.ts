@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { RECORDED, STORES, searchStore, type StoreInfo } from '../src/api.ts';
+import {
+  canUseLiveApis,
+  RECORDED,
+  STORES,
+  searchStore,
+  type StoreInfo,
+} from '../src/api.ts';
 
 const store = STORES[0] as StoreInfo;
 
@@ -83,4 +90,19 @@ test('every store has a recorded fallback', () => {
   for (const entry of STORES) {
     assert.ok(RECORDED[entry.key].length > 0, `${entry.key} needs a recorded sample`);
   }
+});
+
+test('enables live calls only on an http localhost page', () => {
+  assert.equal(canUseLiveApis({ protocol: 'http:', hostname: 'localhost' }), true);
+  assert.equal(canUseLiveApis({ protocol: 'http:', hostname: '127.0.0.1' }), true);
+  assert.equal(canUseLiveApis({ protocol: 'http:', hostname: '[::1]' }), true);
+  assert.equal(canUseLiveApis({ protocol: 'https:', hostname: 'localhost' }), false);
+  assert.equal(canUseLiveApis({ protocol: 'https:', hostname: 'christianjtr.github.io' }), false);
+  assert.equal(canUseLiveApis({ protocol: 'http:', hostname: '192.168.1.10' }), false);
+});
+
+test('uses relative asset paths so the build works under a project subpath', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /href="\.\/styles\.css"/);
+  assert.match(html, /src="\.\/main\.js"/);
 });
