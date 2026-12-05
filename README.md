@@ -12,8 +12,8 @@ a chunk, how filtering works, what the query looks like, and what you give up.
 > showcase, all three storage adapters, and a CI pipeline that runs the contract suite against
 > each store. `pnpm dev` defaults to the in-memory store (ADR 0020), so no Docker is needed;
 > `pnpm dev:postgres|mongo|qdrant` runs one store, its API, and the showcase. The
-> [hosted showcase](https://christianjtr.github.io/rag-three-ways/) uses recorded results; the
-> live 3/3 comparison runs locally. See [Roadmap](#roadmap).
+> [Pages build](https://christianjtr.github.io/rag-three-ways/) uses recorded results; the live
+> 3/3 comparison runs locally. See [Roadmap](#roadmap).
 
 ## Motivation
 
@@ -79,7 +79,8 @@ pnpm dev:postgres   # or pnpm dev:mongo, pnpm dev:qdrant
 
 For the real stores, the first boot embeds the corpus in bounded batches and seeds the empty
 store; later boots reuse it. The seed only runs when the store is empty, so after changing the
-corpus reset the store; `docker compose down -v` removes all three volumes.
+corpus reset the store; `docker compose down -v` removes all three volumes. Each `pnpm dev:*`
+script leaves its store container running; stop the three stores with `pnpm stores:down`.
 
 `.env.example` documents every variable. Copy it to `.env` only if you want to change the
 defaults; it starts with `STORE=memory`.
@@ -145,8 +146,8 @@ signal (ADR 0006).
 
 The showcase is a static one-page site: vanilla TypeScript, Motion, and SVG. Six chapters walk
 from the retrieval loop to chunking, embeddings, the three stores, live retrieval, and the system
-behind them; the last chapter has hand-authored architecture and request-sequence diagrams. It
-calls the three APIs directly from the browser:
+behind them; the last chapter has hand-authored architecture and request-sequence diagrams. In
+local mode it calls the three APIs directly from the browser:
 
 ```bash
 pnpm dev:showcase        # http://localhost:5173
@@ -158,11 +159,12 @@ committed sample and shows `Offline`; the other cards stay live. Requests time o
 and the animation respects `prefers-reduced-motion`. `pnpm dev:postgres|mongo|qdrant` starts one
 API and the showcase; the full compose stack serves the same page at `http://localhost:8080`.
 
-The same build is published at
+The Pages workflow builds the same page for
 [christianjtr.github.io/rag-three-ways](https://christianjtr.github.io/rag-three-ways/) in
-sample-only mode. Pages is HTTPS and cannot call the local HTTP APIs, so the hosted copy hides the
-query form and shows the recorded results. Run `pnpm stack:up` and open
-`http://localhost:8080` for the live 3/3 comparison (ADR 0029).
+sample-only mode; enable Settings → Pages → Source: GitHub Actions once to publish it. Pages is
+HTTPS and cannot call the local HTTP APIs, so the hosted copy hides the query form and shows the
+recorded results. Run `pnpm stack:up` and open `http://localhost:8080` for the live 3/3 comparison
+(ADR 0029).
 
 With only `pnpm dev` (memory store on `3001`), the Postgres card is not live: the showcase rejects
 a response whose `store` is not `postgres`.
@@ -194,7 +196,7 @@ The contract suite writes to the stores it points at. Start them and wait for th
 before running it:
 
 ```bash
-docker compose up -d --wait postgres mongo qdrant
+pnpm stores:up
 pnpm test:int
 ```
 
@@ -247,6 +249,7 @@ what was rejected. Start with:
 - [x] MongoDB adapter
 - [x] Illustrated showcase with architecture and sequence diagrams
 - [x] CI and docs polish
+- [x] GitHub Pages preview and local live mode
 - [x] Repository rename to `rag-three-ways`
 
 ## License

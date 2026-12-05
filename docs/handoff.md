@@ -6,12 +6,12 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 
 | Item | State |
 | --- | --- |
-| Baseline | `main` at `f1af7af` (2026-12-04); this handoff lands in the seed batching PR |
+| Baseline | `main` at `e565bcf` (2026-12-05), after PRs #12–#14 |
 | Status | v1 complete |
-| CI | Green on PR #9 and on the push to `main` |
+| CI | Checks, contract, and image pass; the Pages workflow needs Settings → Pages → Source: GitHub Actions once (ADR 0029) |
 | Runtime | Node 26 (`.nvmrc`), pnpm 12.25.1 |
 | Corpus | 48 articles, 2,258 chunks, 384 dimensions |
-| Tests | 58 default (49 API unit/HTTP + 9 showcase), 40 contract |
+| Tests | 60 default (49 API unit/HTTP + 11 showcase), 40 contract |
 | Coverage | 89% lines on the unit-testable surface (ADR 0027) |
 | Images | `api` 1.46 GB, `mongo` 1.26 GB, `showcase` 103 MB |
 | Stores | PostgreSQL 18 + pgvector, Atlas Local 8.0 derivative, Qdrant 1.20.3 |
@@ -29,7 +29,7 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 - [x] Compact MongoDB image (ADR 0025)
 - [x] Illustrated showcase with architecture and sequence diagrams, querying the three APIs side by side
 - [x] Per-store dev scripts, `stores:up/down`, and `stack:up/down`
-- [x] Static sample-only showcase on GitHub Pages; live 3/3 stays local (ADR 0029)
+- [x] Static sample-only showcase build and Pages workflow; live 3/3 stays local (ADR 0029)
 - [x] Requirements card in the showcase system chapter
 - [x] CI that runs lint, typecheck, tests, build, OpenAPI drift, contract tests, and image builds
 - [x] Repository rename to `rag-three-ways` and default branch `main`
@@ -121,7 +121,8 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 
 **Product**
 
-- Local-only: no authentication, no multi-tenant model, no hosted deployment.
+- Local-only API: no authentication, no multi-tenant model, no hosted backend. The static
+  showcase is on Pages (ADR 0029).
 - No ingestion API. The corpus is fixed and the demo seeds it; there is no upload or update path.
 - No pagination. `topK` is capped at 50, and `GET /api/v1/documents/:id` returns the whole article.
 - No LLM. Answers are extractive and come with citations.
@@ -159,7 +160,7 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 | MongoDB derivative drifts from upstream | The compact image copies paths from `mongodb/mongodb-atlas-local:8.0`; a new upstream tag can break the build or `$vectorSearch` | CI builds and contract-tests the derivative; pin a digest or rebuild deliberately on upgrade |
 | ONNX model download | The first local run needs network; the model revision is not pinned | The Docker image bakes the model; keep `.cache/models`; pre-fetch with `pnpm --filter @rag/api fetch-model` |
 | Pinned runtimes and images | Node 26, pnpm 12.25.1, and the store tags are exact; older environments fail | `.nvmrc`, `packageManager`, and compose tags are the contract. Upgrade deliberately |
-| Port collisions | 3001–3003, 5432, 27017, 6333, 8080, and 5173 are fixed defaults | Change `PORT` and compose mappings; the showcase expects the API ports |
+| Port collisions | 3001–3003, 5432, 27017, 6333–6334, 8080, and 5173 are fixed defaults | Change `PORT` and compose mappings; the showcase expects the API ports |
 | CI cost and time | The contract job pulls a 669 MB source image and starts three stores; no layer cache | Acceptable for now; add `type=gha` cache if it becomes noisy (ADR 0026) |
 | No branch protection | A direct push can put a red commit on `main` | Enable branch protection with the three CI jobs as required checks |
 | Pages source not enabled | The Pages workflow cannot publish until the repository allows it | Set Settings → Pages → Source: GitHub Actions once (ADR 0029) |
@@ -229,7 +230,8 @@ gh repo edit christianjtr/rag-three-ways \
   --add-topic rag,retrieval-augmented-generation,vector-database,vector-search,pgvector,postgresql,mongodb,mongodb-atlas,qdrant,embeddings,semantic-search,typescript,nodejs,docker,openapi,onnx,ai-engineering,database-comparison,software-architecture,portfolio-project
 ```
 
-**Website:** leave empty; the API is local.
+**Website:** `https://christianjtr.github.io/rag-three-ways/` once the Pages workflow deploys;
+the API stays local.
 
 **Social preview:** use a still from the showcase once the GIFs exist. Until then, the default is
 fine.
