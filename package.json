@@ -20,6 +20,14 @@
     "corpus": "pnpm --filter @rag/api corpus",
     "openapi": "pnpm --filter @rag/api openapi",
     "dev": "pnpm --filter @rag/api dev",
+    "dev:memory": "STORE=memory pnpm -r --parallel --filter @rag/api --filter @rag/showcase run dev",
+    "dev:postgres": "docker compose up -d --wait postgres && STORE=postgres pnpm -r --parallel --filter @rag/api --filter @rag/showcase run dev",
+    "dev:mongo": "docker compose up -d --wait mongo && STORE=mongo pnpm -r --parallel --filter @rag/api --filter @rag/showcase run dev",
+    "dev:qdrant": "docker compose up -d --wait qdrant && STORE=qdrant pnpm -r --parallel --filter @rag/api --filter @rag/showcase run dev",
+    "stores:up": "docker compose up -d --wait postgres mongo qdrant",
+    "stores:down": "docker compose stop postgres mongo qdrant",
+    "stack:up": "docker compose up -d --build --wait",
+    "stack:down": "docker compose down",
     "dev:showcase": "pnpm --filter @rag/showcase dev"
   },
   "devDependencies": {
