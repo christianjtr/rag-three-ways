@@ -43,3 +43,4 @@ durable decisions that outlive the chat.
 | [0026](./0026-ci-three-store-contract.md) | CI validates the contract against the three stores | Accepted |
 | [0027](./0027-coverage-scope.md) | Coverage measures the unit-testable surface | Accepted |
 | [0028](./0028-showcase-illustrated-tour.md) | Illustrated showcase with arcade accents | Accepted |
+| [0029](./0029-static-showcase-on-github-pages.md) | Static showcase on GitHub Pages, live comparison locally | Accepted |

@@ -6,12 +6,12 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 
 | Item | State |
 | --- | --- |
-| Baseline | `main` at `38f6ddf` (2026-12-04); this handoff lands in the showcase PR |
+| Baseline | `main` at `f1af7af` (2026-12-04); pending PRs add seed batching, the Safari scroll fix, and the dev scripts + Pages work |
 | Status | v1 complete |
 | CI | Green on PR #9 and on the push to `main` |
 | Runtime | Node 26 (`.nvmrc`), pnpm 12.25.1 |
 | Corpus | 48 articles, 2,258 chunks, 384 dimensions |
-| Tests | 57 default (48 API unit/HTTP + 9 showcase), 40 contract |
+| Tests | 60 default (49 API unit/HTTP + 11 showcase), 40 contract |
 | Coverage | 89% lines on the unit-testable surface (ADR 0027) |
 | Images | `api` 1.46 GB, `mongo` 1.26 GB, `showcase` 103 MB |
 | Stores | PostgreSQL 18 + pgvector, Atlas Local 8.0 derivative, Qdrant 1.20.3 |
@@ -28,6 +28,9 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 - [x] MongoDB Atlas Local adapter with `$jsonSchema` validation
 - [x] Compact MongoDB image (ADR 0025)
 - [x] Illustrated showcase with architecture and sequence diagrams, querying the three APIs side by side
+- [x] Per-store dev scripts, `stores:up/down`, and `stack:up/down`
+- [x] Static sample-only showcase on GitHub Pages; live 3/3 stays local (ADR 0029)
+- [x] Requirements card in the showcase system chapter
 - [x] CI that runs lint, typecheck, tests, build, OpenAPI drift, contract tests, and image builds
 - [x] Repository rename to `rag-three-ways` and default branch `main`
 
@@ -45,9 +48,16 @@ pnpm openapi && git diff --exit-code docs/openapi.yaml
 For the real stores:
 
 ```bash
-docker compose up -d --wait postgres mongo qdrant
+pnpm stores:up
 pnpm test:int
-docker compose down
+pnpm stores:down
+```
+
+For the full showcase:
+
+```bash
+pnpm stack:up       # seven services, then open http://localhost:8080
+pnpm stack:down
 ```
 
 `pnpm test:int` empties and re-seeds the stores it points at. Never run it against data you want
@@ -100,6 +110,8 @@ Read these first:
 9. [0025](../memory/adrs/0025-mongodb-image-weight.md) — the compact MongoDB image.
 10. [0026](../memory/adrs/0026-ci-three-store-contract.md) — the CI contract job.
 11. [0027](../memory/adrs/0027-coverage-scope.md) — what coverage measures.
+12. [0028](../memory/adrs/0028-showcase-illustrated-tour.md) — the illustrated showcase.
+13. [0029](../memory/adrs/0029-static-showcase-on-github-pages.md) — Pages preview, local live mode.
 
 ADR 0003 is superseded by 0019; ADR 0007 is superseded by 0018. The index has the full status.
 
@@ -127,6 +139,8 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 - No metrics, traces, or request IDs. Logging is console output.
 - No rate limiting. `POST /api/v1/chunk` and every search embed text on the CPU.
 - The showcase is a demo, not monitoring. When an API is down it shows the recorded sample.
+- The Pages build is sample-only: HTTPS cannot call the local HTTP APIs. Live retrieval requires
+  the local stack (ADR 0029).
 
 **Security**
 
@@ -146,6 +160,8 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 | Port collisions | 3001–3003, 5432, 27017, 6333, 8080, and 5173 are fixed defaults | Change `PORT` and compose mappings; the showcase expects the API ports |
 | CI cost and time | The contract job pulls a 669 MB source image and starts three stores; no layer cache | Acceptable for now; add `type=gha` cache if it becomes noisy (ADR 0026) |
 | No branch protection | A direct push can put a red commit on `main` | Enable branch protection with the three CI jobs as required checks |
+| Pages source not enabled | The Pages workflow cannot publish until the repository allows it | Set Settings → Pages → Source: GitHub Actions once (ADR 0029) |
+| Recorded sample goes stale | The hosted preview reads the committed `RECORDED` data | Refresh it when the corpus or sample query changes |
 | Public exposure | Wildcard CORS, no auth, CPU-bound embedding | Keep it local; put auth, limits, and an origin allowlist in front before exposing it |
 | Corpus licensing | Article text is CC BY-SA 4.0; code is MIT | Keep `corpus/LICENSE` and `SOURCES.md` with any redistribution; share-alike applies to the text |
 
