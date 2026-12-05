@@ -6,9 +6,9 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 
 | Item | State |
 | --- | --- |
-| Baseline | `main` at `e565bcf` (2026-12-05), after PRs #12–#14 |
+| Baseline | `main` at `135849a` (2026-12-05), after PRs #12–#15 |
 | Status | v1 complete |
-| CI | Checks, contract, and image pass; the Pages workflow needs Settings → Pages → Source: GitHub Actions once (ADR 0029) |
+| CI | Green on `main` (`checks`, `contract`, `image`, and Pages deploy) |
 | Runtime | Node 26 (`.nvmrc`), pnpm 12.25.1 |
 | Corpus | 48 articles, 2,258 chunks, 384 dimensions |
 | Tests | 60 default (49 API unit/HTTP + 11 showcase), 40 contract |
@@ -29,7 +29,7 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 - [x] Compact MongoDB image (ADR 0025)
 - [x] Illustrated showcase with architecture and sequence diagrams, querying the three APIs side by side
 - [x] Per-store dev scripts, `stores:up/down`, and `stack:up/down`
-- [x] Static sample-only showcase build and Pages workflow; live 3/3 stays local (ADR 0029)
+- [x] Static sample-only showcase on GitHub Pages; live 3/3 stays local (ADR 0029)
 - [x] Requirements card in the showcase system chapter
 - [x] CI that runs lint, typecheck, tests, build, OpenAPI drift, contract tests, and image builds
 - [x] Repository rename to `rag-three-ways` and default branch `main`
@@ -163,7 +163,6 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 | Port collisions | 3001–3003, 5432, 27017, 6333–6334, 8080, and 5173 are fixed defaults | Change `PORT` and compose mappings; the showcase expects the API ports |
 | CI cost and time | The contract job pulls a 669 MB source image and starts three stores; no layer cache | Acceptable for now; add `type=gha` cache if it becomes noisy (ADR 0026) |
 | No branch protection | A direct push can put a red commit on `main` | Enable branch protection with the three CI jobs as required checks |
-| Pages source not enabled | The Pages workflow cannot publish until the repository allows it | Set Settings → Pages → Source: GitHub Actions once (ADR 0029) |
 | Recorded sample goes stale | The hosted preview reads the committed `RECORDED` data | Refresh it when the corpus or sample query changes |
 | Public exposure | Wildcard CORS, no auth, CPU-bound embedding | Keep it local; put auth, limits, and an origin allowlist in front before exposing it |
 | Corpus licensing | Article text is CC BY-SA 4.0; code is MIT | Keep `corpus/LICENSE` and `SOURCES.md` with any redistribution; share-alike applies to the text |
@@ -230,8 +229,7 @@ gh repo edit christianjtr/rag-three-ways \
   --add-topic rag,retrieval-augmented-generation,vector-database,vector-search,pgvector,postgresql,mongodb,mongodb-atlas,qdrant,embeddings,semantic-search,typescript,nodejs,docker,openapi,onnx,ai-engineering,database-comparison,software-architecture,portfolio-project
 ```
 
-**Website:** `https://christianjtr.github.io/rag-three-ways/` once the Pages workflow deploys;
-the API stays local.
+**Website:** `https://christianjtr.github.io/rag-three-ways/`; the API stays local.
 
 **Social preview:** use a still from the showcase once the GIFs exist. Until then, the default is
 fine.
