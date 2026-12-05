@@ -77,11 +77,9 @@ showcase:
 pnpm dev:postgres   # or pnpm dev:mongo, pnpm dev:qdrant
 ```
 
-Each script starts the store with `docker compose up -d --wait`, sets `STORE`, and runs the API
-and showcase in parallel. The first boot embeds the corpus in bounded batches and seeds the empty
+For the real stores, the first boot embeds the corpus in bounded batches and seeds the empty
 store; later boots reuse it. The seed only runs when the store is empty, so after changing the
-corpus reset the store; `docker compose down -v` removes all three volumes. Stop the stores with
-`pnpm stores:down`.
+corpus reset the store; `docker compose down -v` removes all three volumes.
 
 `.env.example` documents every variable. Copy it to `.env` only if you want to change the
 defaults; it starts with `STORE=memory`.
