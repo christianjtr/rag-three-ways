@@ -159,12 +159,11 @@ committed sample and shows `Offline`; the other cards stay live. Requests time o
 and the animation respects `prefers-reduced-motion`. `pnpm dev:postgres|mongo|qdrant` starts one
 API and the showcase; the full compose stack serves the same page at `http://localhost:8080`.
 
-The Pages workflow builds the same page for
+The Pages workflow publishes the same page at
 [christianjtr.github.io/rag-three-ways](https://christianjtr.github.io/rag-three-ways/) in
-sample-only mode; enable Settings → Pages → Source: GitHub Actions once to publish it. Pages is
-HTTPS and cannot call the local HTTP APIs, so the hosted copy hides the query form and shows the
-recorded results. Run `pnpm stack:up` and open `http://localhost:8080` for the live 3/3 comparison
-(ADR 0029).
+sample-only mode. Pages is HTTPS and cannot call the local HTTP APIs, so the hosted copy hides
+the query form and shows the recorded results. Run `pnpm stack:up` and open
+`http://localhost:8080` for the live 3/3 comparison (ADR 0029).
 
 With only `pnpm dev` (memory store on `3001`), the Postgres card is not live: the showcase rejects
 a response whose `store` is not `postgres`.
