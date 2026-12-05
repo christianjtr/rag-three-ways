@@ -54,12 +54,14 @@ The corpus is committed, so seeding is offline and reproducible. The embedder is
 
 ## Showcase
 
-`apps/showcase` is a static page built with esbuild and served by nginx in compose. It has no
-framework and makes no build-time API calls: `src/api.ts` posts to `http://localhost:3001`,
-`3002`, and `3003` from the browser, one request per store, with a 2.5 s timeout. A card only
-accepts a response whose `store` matches its key; otherwise the caller falls back to `RECORDED`,
-the committed sample, and marks the card offline. CORS is permissive for this local origin
-(ADR 0021).
+`apps/showcase` is a static page built with esbuild, served by nginx in compose and published by
+the Pages workflow. It has no framework and makes no build-time API calls. In local mode
+`src/api.ts` posts to `http://localhost:3001`, `3002`, and `3003` from the browser, one request
+per store, with a 2.5 s timeout. A card only accepts a response whose `store` matches its key;
+otherwise the caller falls back to `RECORDED`, the committed sample, and marks the card offline.
+CORS is permissive for this local origin (ADR 0021). On a non-local origin (the Pages build) the
+page stays sample-only and hides the query form; live calls are gated to http localhost
+(ADR 0029).
 
 The tour has six chapters: the loop, chunking, embeddings, the three stores, live retrieval, and
 a final system chapter. That chapter has hand-authored architecture and sequence diagrams that
