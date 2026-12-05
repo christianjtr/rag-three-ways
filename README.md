@@ -11,8 +11,9 @@ a chunk, how filtering works, what the query looks like, and what you give up.
 > extractive answer), the 48-game corpus, the HTTP API with generated OpenAPI, the illustrated
 > showcase, all three storage adapters, and a CI pipeline that runs the contract suite against
 > each store. `pnpm dev` defaults to the in-memory store (ADR 0020), so no Docker is needed;
-> `STORE=postgres|mongo|qdrant pnpm dev` runs against the compose services. See
-> [Roadmap](#roadmap).
+> `pnpm dev:postgres|mongo|qdrant` runs one store, its API, and the showcase. The
+> [hosted showcase](https://christianjtr.github.io/rag-three-ways/) uses recorded results; the
+> live 3/3 comparison runs locally. See [Roadmap](#roadmap).
 
 ## Motivation
 
@@ -56,20 +57,24 @@ framework.
 
 ## Quickstart
 
-Requires Node 26 (`.nvmrc`). Docker is only needed for the three real stores.
+Requires Node 26 (`.nvmrc`), pnpm 12.25.1 (Corepack), and Docker with Compose v2 for the real
+stores. Plan for 8 GB of RAM (16 GB recommended for all three stores), ~6 GB of free disk, and
+network access on the first run for the Docker images and the 87 MB ONNX model. Ports 3001–3003,
+5432, 27017, 6333–6334, 8080, and 5173 are fixed defaults.
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev            # API only, in-memory store
+pnpm dev:memory     # API + showcase on http://localhost:5173
 ```
 
 `pnpm dev` boots the API on an in-memory store seeded from the corpus, so it works without
 containers. The first boot downloads the ONNX model into `.cache/models`; later boots reuse it.
-To pre-fetch it, run `pnpm --filter @rag/api fetch-model`. For the real stores:
+To pre-fetch it, run `pnpm --filter @rag/api fetch-model`. One store plus its API and the
+showcase:
 
 ```bash
-docker compose up -d --wait postgres mongo qdrant
-STORE=postgres pnpm dev   # or STORE=mongo pnpm dev, STORE=qdrant pnpm dev
+pnpm dev:postgres   # or pnpm dev:mongo, pnpm dev:qdrant
 ```
 
 For the real stores, the first boot embeds the corpus in bounded batches and seeds the empty
@@ -88,10 +93,11 @@ rejected. Because the runner names the replica set after the hostname, compose p
 `hostname: mongo` and keeps `/data/configdb` in a named volume; the first boot after switching
 from the official image needs a fresh volume (`docker compose down -v`).
 
-Full stack (three APIs plus the showcase):
+Full stack (three stores, three APIs, and the showcase):
 
 ```bash
-docker compose up --build
+pnpm stack:up       # docker compose up -d --build --wait
+pnpm stack:down     # stop and remove the containers
 ```
 
 | Service | URL |
@@ -149,18 +155,31 @@ pnpm dev:showcase        # http://localhost:5173
 It expects an API on `3001` (Postgres card), `3002` (MongoDB), and `3003` (Qdrant). Each card is
 independent: if an API is unreachable or returns the wrong store, that card falls back to the
 committed sample and shows `Offline`; the other cards stay live. Requests time out after 2.5 s,
-and the animation respects `prefers-reduced-motion`. The full compose stack serves the same page
-at `http://localhost:8080`.
+and the animation respects `prefers-reduced-motion`. `pnpm dev:postgres|mongo|qdrant` starts one
+API and the showcase; the full compose stack serves the same page at `http://localhost:8080`.
 
-To see all three cards live locally, run the three stores and three APIs, or use
-`docker compose up --build`. With only `pnpm dev` (memory store on `3001`), the Postgres card is
-not live: the showcase rejects a response whose `store` is not `postgres`.
+The same build is published at
+[christianjtr.github.io/rag-three-ways](https://christianjtr.github.io/rag-three-ways/) in
+sample-only mode. Pages is HTTPS and cannot call the local HTTP APIs, so the hosted copy hides the
+query form and shows the recorded results. Run `pnpm stack:up` and open
+`http://localhost:8080` for the live 3/3 comparison (ADR 0029).
+
+With only `pnpm dev` (memory store on `3001`), the Postgres card is not live: the showcase rejects
+a response whose `store` is not `postgres`.
 
 ## Commands
 
 ```bash
-pnpm dev              # API, node --watch, no build step
-pnpm dev:showcase     # showcase, esbuild serve on :5173
+pnpm dev              # API only, in-memory store, no build step
+pnpm dev:memory       # API + showcase on :5173, in-memory store
+pnpm dev:postgres     # Postgres container + API + showcase
+pnpm dev:mongo        # MongoDB container + API + showcase
+pnpm dev:qdrant       # Qdrant container + API + showcase
+pnpm stores:up        # the three stores, with healthchecks
+pnpm stores:down      # stop the three stores
+pnpm stack:up         # all seven compose services
+pnpm stack:down       # stop and remove the stack
+pnpm dev:showcase     # showcase only, esbuild serve on :5173
 pnpm lint             # eslint
 pnpm typecheck        # tsc --noEmit in every package
 pnpm test             # unit + HTTP + showcase tests, no Docker

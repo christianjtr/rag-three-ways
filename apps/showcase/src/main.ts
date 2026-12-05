@@ -1,5 +1,6 @@
 import { animate, inView } from 'motion';
 import {
+  canUseLiveApis,
   RECORDED,
   SAMPLE_QUERY,
   STORES,
@@ -272,6 +273,16 @@ function initLive(): void {
   const statusLine = must<HTMLElement>('[data-retrieval-status]');
   const agreement = must<HTMLElement>('[data-agreement]');
   const submit = must<HTMLButtonElement>('button[type="submit"]', form);
+  const presets = must<HTMLElement>('.presets');
+  const hostedNote = must<HTMLElement>('[data-hosted-note]');
+
+  if (!canUseLiveApis(window.location)) {
+    form.hidden = true;
+    presets.hidden = true;
+    hostedNote.hidden = false;
+    statusLine.textContent =
+      'Hosted preview · recorded sample results. Run the stack locally for live retrieval.';
+  }
 
   const initial = compareStores(sample);
   agreement.hidden = false;

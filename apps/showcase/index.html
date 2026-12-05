@@ -14,7 +14,7 @@
       content="One RAG pipeline, three vector stores, and the same question. An illustrated tour with a live side-by-side comparison."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://github.com/christianjtr/rag-three-ways" />
+    <meta property="og:url" content="https://christianjtr.github.io/rag-three-ways/" />
     <title>RAG: Three Ways · an illustrated tour</title>
     <link
       rel="icon"
@@ -24,7 +24,7 @@
     <script>
       document.documentElement.classList.add('js');
     </script>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -709,6 +709,15 @@
             <button type="button" class="chip" data-query="Which game lets you travel through portals?">Portal mechanics</button>
           </div>
 
+          <aside class="plain hosted-note" data-hosted-note hidden>
+            <span class="plain-tag">Hosted preview</span>
+            <p>
+              This copy uses recorded results. To run the live comparison, start the stack locally
+              and open <a href="http://localhost:8080">http://localhost:8080</a>. See the
+              <a href="#run">requirements</a>.
+            </p>
+          </aside>
+
           <p class="retrieval-status" data-retrieval-status aria-live="polite">
             Sample data · press Run query to call the three APIs
           </p>
@@ -721,7 +730,7 @@
                 <h3>PostgreSQL</h3>
                 <span class="badge" data-badge data-state="sample">Sample</span>
               </header>
-              <p class="store-sub">pgvector · cosine · port 3001</p>
+              <p class="store-sub">pgvector · cosine · API :3001</p>
               <ol class="hits" data-hits></ol>
             </article>
 
@@ -731,7 +740,7 @@
                 <h3>MongoDB</h3>
                 <span class="badge" data-badge data-state="sample">Sample</span>
               </header>
-              <p class="store-sub">Atlas Local · $vectorSearch · port 3002</p>
+              <p class="store-sub">Atlas Local · $vectorSearch · API :3002</p>
               <ol class="hits" data-hits></ol>
             </article>
 
@@ -741,7 +750,7 @@
                 <h3>Qdrant</h3>
                 <span class="badge" data-badge data-state="sample">Sample</span>
               </header>
-              <p class="store-sub">cosine · payload filter · port 3003</p>
+              <p class="store-sub">cosine · payload filter · API :3003</p>
               <ol class="hits" data-hits></ol>
             </article>
           </div>
@@ -802,9 +811,10 @@
                   <desc id="arch-desc">
                     The browser calls three identical API services in parallel. Each runs the same
                     validation, embedding, and search code, and selects one store adapter with the
-                    STORE environment variable. The same image is deployed three times: PostgreSQL
-                    on port 3001, MongoDB on 3002, and Qdrant on 3003. A committed corpus is
-                    embedded and seeded offline into all three stores.
+                    STORE environment variable. The same image is deployed three times: the
+                    PostgreSQL-backed API on port 3001, MongoDB on 3002, and Qdrant on 3003. The
+                    stores listen on 5432, 27017, and 6333. A committed corpus is embedded and
+                    seeded offline into all three stores.
                   </desc>
 
                   <rect x="110" y="8" width="180" height="48" rx="9" fill="#fbf6ee" stroke="#1d1b18" stroke-width="2" />
@@ -859,7 +869,7 @@
                     <circle cx="28" cy="256" r="5" fill="#3567e8" stroke="#1d1b18" stroke-width="1.2" />
                     <text x="40" y="260" class="sys-title">PostgreSQL</text>
                     <text x="28" y="278" class="sys-sub">pgvector · cosine</text>
-                    <text x="28" y="292" class="sys-sub">port 3001</text>
+                    <text x="28" y="292" class="sys-sub">port 5432</text>
                   </g>
 
                   <g>
@@ -867,7 +877,7 @@
                     <circle cx="156" cy="256" r="5" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.2" />
                     <text x="168" y="260" class="sys-title">MongoDB</text>
                     <text x="156" y="278" class="sys-sub">Atlas Local · vector</text>
-                    <text x="156" y="292" class="sys-sub">port 3002</text>
+                    <text x="156" y="292" class="sys-sub">port 27017</text>
                   </g>
 
                   <g>
@@ -875,7 +885,7 @@
                     <circle cx="284" cy="256" r="5" fill="#d43a72" stroke="#1d1b18" stroke-width="1.2" />
                     <text x="296" y="260" class="sys-title">Qdrant</text>
                     <text x="284" y="278" class="sys-sub">cosine · payload</text>
-                    <text x="284" y="292" class="sys-sub">port 3003</text>
+                    <text x="284" y="292" class="sys-sub">port 6333</text>
                   </g>
 
                   <path d="M74 356V312M202 356V312M330 356V312" stroke="#6b6459" stroke-width="1.4" stroke-dasharray="4 4" />
@@ -996,6 +1006,29 @@
                 </ol>
               </figcaption>
             </figure>
+
+            <aside class="diagram-card requirements" id="run" data-reveal>
+              <div class="diagram-head">
+                <span class="diagram-tag">C · Run it locally</span>
+                <h3>What you need</h3>
+              </div>
+              <dl class="requirements-grid">
+                <div><dt>Runtime</dt><dd>Node.js 26 · pnpm 12.25.1</dd></div>
+                <div><dt>Containers</dt><dd>Docker Engine + Compose v2 · Docker Desktop or WSL2</dd></div>
+                <div><dt>Memory</dt><dd>8 GB minimum · 16 GB recommended for all three stores</dd></div>
+                <div><dt>Disk</dt><dd>~6 GB free · images, model, volumes and build cache</dd></div>
+                <div><dt>Ports</dt><dd>3001–3003 · 5432 · 27017 · 6333–6334 · 8080 · 5173</dd></div>
+                <div><dt>Network</dt><dd>First run only · Docker images and the 87 MB ONNX model</dd></div>
+                <div><dt>OS</dt><dd>macOS · Linux · Windows 11 + WSL2</dd></div>
+              </dl>
+              <pre class="requirements-code"><code>pnpm install
+pnpm dev:postgres   # one store + API + web
+pnpm stack:up       # all 7 services</code></pre>
+              <p class="requirements-note">
+                The first seed embeds 2,258 chunks in about 26 seconds per API; later boots reuse
+                the store. Docker Desktop needs at least 6 GB allocated to its VM.
+              </p>
+            </aside>
           </div>
 
           <p class="system-more" data-reveal>
@@ -1050,6 +1083,6 @@
       </div>
     </footer>
 
-    <script type="module" src="/main.js"></script>
+    <script type="module" src="./main.js"></script>
   </body>
 </html>
