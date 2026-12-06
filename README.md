@@ -1,5 +1,7 @@
 # rag-three-ways
 
+[![CI](https://github.com/christianjtr/rag-three-ways/actions/workflows/ci.yml/badge.svg)](https://github.com/christianjtr/rag-three-ways/actions/workflows/ci.yml)
+
 One retrieval-augmented generation API, three places to keep the vectors: **PostgreSQL +
 pgvector**, **MongoDB Atlas Local**, and **Qdrant**. Same corpus, same chunker, same embedder,
 same HTTP contract. Only the storage adapter changes.

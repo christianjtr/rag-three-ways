@@ -44,3 +44,4 @@ durable decisions that outlive the chat.
 | [0027](./0027-coverage-scope.md) | Coverage measures the unit-testable surface | Accepted |
 | [0028](./0028-showcase-illustrated-tour.md) | Illustrated showcase with arcade accents | Accepted |
 | [0029](./0029-static-showcase-on-github-pages.md) | Static showcase on GitHub Pages, live comparison locally | Accepted |
+| [0030](./0030-dependabot-for-dependencies.md) | Dependabot keeps npm, Docker, and Actions current | Accepted |
