@@ -30,7 +30,7 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 - [x] Illustrated showcase with architecture and sequence diagrams, querying the three APIs side by side
 - [x] Per-store dev scripts, `stores:up/down`, and `stack:up/down`
 - [x] Static sample-only showcase on GitHub Pages; live 3/3 stays local (ADR 0029)
-- [x] Requirements card in the showcase system chapter
+- [x] Readable type scale and a three-path requirements card (no Docker, one store, full stack)
 - [x] CI that runs lint, typecheck, tests, build, OpenAPI drift, contract tests, and image builds
 - [x] Repository rename to `rag-three-ways` and default branch `main`
 

@@ -835,7 +835,7 @@
                     <text x="28" y="143" class="sys-sub">STORE=postgres</text>
                     <path d="M28 150h88" stroke="#ddd3c5" stroke-width="1" />
                     <text x="28" y="164" class="sys-label">http · Zod</text>
-                    <text x="28" y="176" class="sys-label">core · embed 384d</text>
+                    <text x="28" y="176" class="sys-label">core · 384d</text>
                     <text x="28" y="188" class="sys-label">adapter</text>
                   </g>
 
@@ -846,7 +846,7 @@
                     <text x="156" y="143" class="sys-sub">STORE=mongo</text>
                     <path d="M156 150h88" stroke="#ddd3c5" stroke-width="1" />
                     <text x="156" y="164" class="sys-label">http · Zod</text>
-                    <text x="156" y="176" class="sys-label">core · embed 384d</text>
+                    <text x="156" y="176" class="sys-label">core · 384d</text>
                     <text x="156" y="188" class="sys-label">adapter</text>
                   </g>
 
@@ -857,7 +857,7 @@
                     <text x="284" y="143" class="sys-sub">STORE=qdrant</text>
                     <path d="M284 150h88" stroke="#ddd3c5" stroke-width="1" />
                     <text x="284" y="164" class="sys-label">http · Zod</text>
-                    <text x="284" y="176" class="sys-label">core · embed 384d</text>
+                    <text x="284" y="176" class="sys-label">core · 384d</text>
                     <text x="284" y="188" class="sys-label">adapter</text>
                   </g>
 
@@ -876,7 +876,7 @@
                     <rect x="144" y="236" width="116" height="68" rx="9" fill="#fbf6ee" stroke="#0f8a5f" stroke-width="1.8" />
                     <circle cx="156" cy="256" r="5" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.2" />
                     <text x="168" y="260" class="sys-title">MongoDB</text>
-                    <text x="156" y="278" class="sys-sub">Atlas Local · vector</text>
+                    <text x="156" y="278" class="sys-sub">Atlas · vector</text>
                     <text x="156" y="292" class="sys-sub">port 27017</text>
                   </g>
 
@@ -1014,19 +1014,23 @@
               </div>
               <dl class="requirements-grid">
                 <div><dt>Runtime</dt><dd>Node.js 26 · pnpm 12.25.1</dd></div>
-                <div><dt>Containers</dt><dd>Docker Engine + Compose v2 · Docker Desktop or WSL2</dd></div>
-                <div><dt>Memory</dt><dd>8 GB minimum · 16 GB recommended for all three stores</dd></div>
-                <div><dt>Disk</dt><dd>~6 GB free · images, model, volumes and build cache</dd></div>
-                <div><dt>Ports</dt><dd>3001–3003 · 5432 · 27017 · 6333–6334 · 8080 · 5173</dd></div>
+                <div><dt>Docker</dt><dd>Optional for <code>dev:memory</code> · Engine + Compose v2 for real stores</dd></div>
+                <div><dt>Memory</dt><dd>8 GB minimum for one store · 16 GB for all three</dd></div>
+                <div><dt>Disk</dt><dd>~1 GB without Docker · ~6 GB with images, model, and volumes</dd></div>
+                <div><dt>Ports</dt><dd>3001 + 5173 · one store adds 5432 / 27017 / 6333–6334 · full stack adds 8080</dd></div>
                 <div><dt>Network</dt><dd>First run only · Docker images and the 87 MB ONNX model</dd></div>
                 <div><dt>OS</dt><dd>macOS · Linux · Windows 11 + WSL2</dd></div>
               </dl>
               <pre class="requirements-code"><code>pnpm install
-pnpm dev:postgres   # one store + API + web
-pnpm stack:up       # all 7 services</code></pre>
+pnpm dev:memory  # no Docker
+pnpm dev:postgres  # one store
+pnpm stack:up  # all 7 services
+pnpm stores:down  # stop a dev:* store
+pnpm stack:down  # stop the stack</code></pre>
               <p class="requirements-note">
-                The first seed embeds 2,258 chunks in about 26 seconds per API; later boots reuse
-                the store. Docker Desktop needs at least 6 GB allocated to its VM.
+                The first boot downloads the 87 MB model and seeds 2,258 chunks in about 26 seconds
+                per store; later boots reuse the volumes. Reset with
+                <code>docker compose down -v</code>.
               </p>
             </aside>
           </div>
