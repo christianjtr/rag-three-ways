@@ -46,3 +46,4 @@ durable decisions that outlive the chat.
 | [0029](./0029-static-showcase-on-github-pages.md) | Static showcase on GitHub Pages, live comparison locally | Accepted |
 | [0030](./0030-dependabot-for-dependencies.md) | Dependabot keeps npm, Docker, and Actions current | Accepted |
 | [0031](./0031-api-readiness-healthchecks.md) | API readiness healthchecks order the compose stack | Accepted |
+| [0033](./0033-reproducible-retrieval-evidence.md) | Reproducible retrieval evidence: pinned model, golden set, generated sample | Accepted |
