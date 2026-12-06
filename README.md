@@ -57,6 +57,39 @@ framework.
 | `mongo` | compact derivative of `mongodb/mongodb-atlas-local:8.0` | Documents, `$vectorSearch`, filter fields in the index |
 | `qdrant` | `qdrant/qdrant:v1.20.3` | Purpose-built vector DB, payload filters, native scoring |
 
+## Results
+
+Retrieval first: the same corpus, chunker, pinned embedder, and HTTP contract go to all three
+stores; only the store changes. The pipeline embeds the question, ranks chunks, and quotes them.
+It does not ask an LLM to rewrite the query or generate a free-form answer.
+
+<!-- metrics:start -->
+Measured 2026-12-06 · darwin arm64 · Apple M2 Pro · 32 GB · Node v25.8.2
+Corpus: 48 documents · 2,258 chunks · 384 dimensions · Model: Xenova/all-MiniLM-L6-v2 @ 751bff3 · fp32 · cpu
+
+| Store | Recall@5 | MRR | p50 | p95 | Seed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PostgreSQL | 67.8% | 0.669 | 105.7 ms | 112.5 ms | 28.1 s |
+| MongoDB | 67.8% | 0.669 | 104.5 ms | 202.5 ms | 25.6 s |
+| Qdrant | 67.8% | 0.669 | 78.8 ms | 182.0 ms | 26.4 s |
+
+All three stores returned the same five documents for every one of the 30 questions.
+PostgreSQL and Qdrant use exact scans at this corpus size; MongoDB uses an approximate index. Scores are store-native and not comparable; document IDs and ranks are the comparison.
+
+Method, per-question results, and caveats: [docs/evaluation.md](./docs/evaluation.md).
+<!-- metrics:end -->
+
+The average mixes two kinds of questions. Content questions — characters, places, mechanics —
+usually put the right article first. Metadata questions — "Which games came out in 2017?" — ask
+for a column scan: the embedding cannot see the `year` field, and the pipeline does not turn a
+question into a filter. Use the explicit `filters` object for those (the example below does).
+Every miss is listed in [docs/evaluation.md](./docs/evaluation.md#where-recall5-falls-short).
+
+![Live 3/3 comparison in the showcase](./docs/assets/showcase-live.png)
+
+The table is generated from `apps/api/eval/results.json` and `seed.json`; the method,
+per-question results, and caveats are in [docs/evaluation.md](./docs/evaluation.md).
+
 ## Quickstart
 
 `pnpm install` once. Pick a path:
@@ -235,6 +268,7 @@ memory/adrs     every architecture, technology, and approach decision
 | --- | --- |
 | [Architecture](./docs/architecture.md) | How the API, pipeline, and showcase fit together |
 | [Glossary](./docs/glossary.md) | What the jargon means |
+| [Evaluation](./docs/evaluation.md) | Retrieval metrics, method, and per-question results |
 | [Handoff](./docs/handoff.md) | Current state, risks, and next steps |
 | [ADRs](./memory/adrs/README.md) | Why each decision was made |
 | [OpenAPI](./docs/openapi.yaml) | The HTTP contract |

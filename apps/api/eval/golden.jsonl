@@ -1,0 +1,30 @@
+{"id":"q01","query":"Which games did Nintendo develop?","documents":["animal-crossing-new-horizons","donkey-kong","super-mario-64","super-mario-bros","the-legend-of-zelda","the-legend-of-zelda-breath-of-the-wild"]}
+{"id":"q02","query":"Which games did FromSoftware develop?","documents":["bloodborne","dark-souls","elden-ring"]}
+{"id":"q03","query":"Which games did Valve develop?","documents":["half-life","half-life-2","portal"]}
+{"id":"q04","query":"Which BioWare games are role-playing games?","documents":["mass-effect","mass-effect-2","star-wars-knights-of-the-old-republic"]}
+{"id":"q05","query":"Which Square games were released on the SNES?","documents":["chrono-trigger","final-fantasy-vi"]}
+{"id":"q06","query":"Which Nintendo games were released on the NES?","documents":["super-mario-bros","the-legend-of-zelda"]}
+{"id":"q07","query":"Which games were released in 1998?","documents":["half-life","metal-gear-solid"]}
+{"id":"q08","query":"Which games were released in 2007?","documents":["bioshock","mass-effect","portal"]}
+{"id":"q09","query":"Which games were released in 2011?","documents":["dark-souls","minecraft"]}
+{"id":"q10","query":"Which games were released in 2015?","documents":["bloodborne","the-witcher-3-wild-hunt"]}
+{"id":"q11","query":"Which games were released in 2017?","documents":["hollow-knight","the-legend-of-zelda-breath-of-the-wild"]}
+{"id":"q12","query":"Which games were released in 2020?","documents":["animal-crossing-new-horizons","hades"]}
+{"id":"q13","query":"Which games are action RPGs?","documents":["bloodborne","dark-souls","elden-ring"]}
+{"id":"q14","query":"Which games are puzzle games?","documents":["portal","tetris"]}
+{"id":"q15","query":"Which games are platformers?","documents":["celeste","donkey-kong","sonic-the-hedgehog","super-mario-64","super-mario-bros"]}
+{"id":"q16","query":"Which games are survival horror games?","documents":["resident-evil-4","silent-hill"]}
+{"id":"q17","query":"Which games are adventure games?","documents":["journey","myst"]}
+{"id":"q18","query":"Which game follows a detective with amnesia?","documents":["disco-elysium"]}
+{"id":"q19","query":"Which game features the underwater city of Rapture?","documents":["bioshock"]}
+{"id":"q20","query":"Which game stars Chell and GLaDOS?","documents":["portal"]}
+{"id":"q21","query":"Which game follows Geralt of Rivia?","documents":["the-witcher-3-wild-hunt"]}
+{"id":"q22","query":"Which game features Zagreus escaping the underworld?","documents":["hades"]}
+{"id":"q23","query":"Which game is set in Hallownest?","documents":["hollow-knight"]}
+{"id":"q24","query":"Which game lets players mine and craft with blocks?","documents":["minecraft"]}
+{"id":"q25","query":"Which game is set on a deserted island with Tom Nook?","documents":["animal-crossing-new-horizons"]}
+{"id":"q26","query":"Which game is about a young man climbing giant colossi to revive a girl?","documents":["shadow-of-the-colossus"]}
+{"id":"q27","query":"Which game features Joel and Ellie?","documents":["the-last-of-us"]}
+{"id":"q28","query":"Which game is about a space marine fighting demons?","documents":["doom"]}
+{"id":"q29","query":"Which game is about a bounty hunter exploring an alien planet?","documents":["metroid-prime"]}
+{"id":"q30","query":"Which game is a farming simulation?","documents":["stardew-valley"]}

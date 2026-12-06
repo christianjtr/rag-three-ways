@@ -9,6 +9,7 @@ import {
   type StoreKey,
 } from './api.ts';
 import { compareStores } from './compare.ts';
+import { MEASUREMENTS } from './metrics.ts';
 
 type Status = 'sample' | 'connecting' | 'live' | 'offline';
 
@@ -291,7 +292,7 @@ function initLive(): void {
     initial.sameTop
       ? 'all three stores picked the same #1 article'
       : 'the stores picked different #1 articles'
-  }. Top-3 overlap: ${initial.sharedTop3} of 3.`;
+  }. ${initial.sharedTop3} shared articles across the three top-3 lists.`;
 
   for (const preset of document.querySelectorAll<HTMLButtonElement>('[data-query]')) {
     preset.addEventListener('click', () => {
@@ -352,7 +353,7 @@ function initLive(): void {
       sameTop
         ? 'all three stores picked the same #1 article'
         : 'the stores picked different #1 articles'
-    }. Top-3 overlap: ${sharedTop3} of 3.`;
+    }. ${sharedTop3} shared articles across the three top-3 lists.`;
 
     statusLine.textContent =
       live === STORES.length
@@ -372,12 +373,48 @@ function initLive(): void {
   });
 }
 
+function initMetrics(): void {
+  const section = document.querySelector<HTMLElement>('[data-metrics]');
+  if (!section) return;
+
+  const meta = section.querySelector<HTMLElement>('[data-metrics-meta]');
+  if (meta) {
+    meta.textContent = `${MEASUREMENTS.generatedAt} · ${MEASUREMENTS.environment} · ${MEASUREMENTS.model}`;
+  }
+
+  const note = section.querySelector<HTMLElement>('[data-metrics-note]');
+  if (note) note.textContent = `${MEASUREMENTS.note} Corpus: ${MEASUREMENTS.corpus}.`;
+
+  const body = section.querySelector<HTMLElement>('[data-metrics-rows]');
+  if (!body) return;
+  for (const store of MEASUREMENTS.stores) {
+    const row = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.textContent = store.name;
+    row.append(name);
+    for (const value of [
+      `${(store.recallAt5 * 100).toFixed(1)}%`,
+      store.mrr.toFixed(3),
+      `${store.latencyP50.toFixed(1)} ms`,
+      `${store.latencyP95.toFixed(1)} ms`,
+      `${store.seedSeconds.toFixed(1)} s`,
+    ]) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    }
+    body.append(row);
+  }
+}
+
 for (const tour of document.querySelectorAll<HTMLElement>('[data-tour]')) {
   initTour(tour);
 }
 initChapterNav();
 initProgress();
 initLive();
+initMetrics();
 
 reveal(must<HTMLElement>('.hero'));
 

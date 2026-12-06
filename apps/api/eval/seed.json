@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-06T01:44:13.915Z",
+  "gitSha": "22ad5d0a32f89c82c7dabe593a00a8c2169f2ae2",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M2 Pro",
+    "memoryGb": 32,
+    "node": "v25.8.2"
+  },
+  "model": {
+    "id": "Xenova/all-MiniLM-L6-v2",
+    "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "dtype": "fp32",
+    "device": "cpu"
+  },
+  "corpus": {
+    "documents": 48,
+    "chunks": 2258,
+    "dimensions": 384
+  },
+  "stores": {
+    "postgres": {
+      "chunks": 2258,
+      "documents": 48,
+      "totalMs": 28120.747375,
+      "chunksPerSecond": 80.2965856450677
+    },
+    "mongo": {
+      "chunks": 2258,
+      "documents": 48,
+      "totalMs": 25555.456666,
+      "chunksPerSecond": 88.35686364408168
+    },
+    "qdrant": {
+      "chunks": 2258,
+      "documents": 48,
+      "totalMs": 26446.368166000007,
+      "chunksPerSecond": 85.38034356274791
+    }
+  }
+}

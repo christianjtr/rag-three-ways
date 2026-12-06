@@ -1626,6 +1626,69 @@ h2 {
   margin-top: 0.3rem;
 }
 
+.metrics {
+  margin-top: 2rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--line-2);
+}
+
+.metrics-head h3 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.35rem;
+}
+
+.metrics-meta,
+.metrics-note {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.metrics-scroll {
+  overflow-x: auto;
+  margin-top: 0.9rem;
+}
+
+.metrics-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.metrics-table th,
+.metrics-table td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.metrics-table th:first-child,
+.metrics-table td:first-child {
+  text-align: left;
+}
+
+.metrics-table thead th {
+  border-bottom-color: var(--ink);
+  background: var(--sheet);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.metrics-table tbody th {
+  font-weight: 700;
+}
+
+.metrics-note {
+  margin-top: 0.8rem;
+}
+
 .muted {
   color: var(--muted);
 }

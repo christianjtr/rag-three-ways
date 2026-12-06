@@ -10,6 +10,9 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:int": "vitest run --config vitest.int.config.ts",
+    "eval": "node --env-file-if-exists=../../.env scripts/eval.ts",
+    "eval:seed": "node --env-file-if-exists=../../.env scripts/eval-seed.ts",
+    "eval:report": "node --env-file-if-exists=../../.env scripts/render-eval.ts",
     "corpus": "node scripts/build-corpus.ts",
     "openapi": "node scripts/openapi.ts",
     "fetch-model": "node --env-file-if-exists=../../.env scripts/fetch-model.ts"
