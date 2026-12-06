@@ -111,6 +111,9 @@ pnpm stack:up       # docker compose up -d --build --wait
 pnpm stack:down     # stop and remove the containers
 ```
 
+`--wait` returns only after the three stores and three APIs are healthy, so the showcase starts
+last and its first load already has live APIs (ADR 0031).
+
 | Service | URL |
 | --- | --- |
 | API (Postgres) | http://localhost:3001 |

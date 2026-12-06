@@ -6,9 +6,9 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 
 | Item | State |
 | --- | --- |
-| Baseline | `main` at `135849a` (2026-12-05), after PRs #12–#15 |
+| Baseline | `main` at `43c1f9b` (2026-12-06), after PRs #17–#19 |
 | Status | v1 complete |
-| CI | Green on `main` (`checks`, `contract`, `image`, and Pages deploy) |
+| CI | Green on `main` (`checks`, `contract`, `image`, and Pages deploy); branch protection requires the three PR jobs |
 | Runtime | Node 26 (`.nvmrc`), pnpm 12.25.1 |
 | Corpus | 48 articles, 2,258 chunks, 384 dimensions |
 | Tests | 60 default (49 API unit/HTTP + 11 showcase), 40 contract |
@@ -32,6 +32,9 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 - [x] Static sample-only showcase on GitHub Pages; live 3/3 stays local (ADR 0029)
 - [x] Readable type scale and a three-path requirements card (no Docker, one store, full stack)
 - [x] CI that runs lint, typecheck, tests, build, OpenAPI drift, contract tests, and image builds
+- [x] Dependabot for npm, Docker, and GitHub Actions (ADR 0030)
+- [x] API readiness healthchecks; the showcase starts after all three APIs (ADR 0031)
+- [x] Branch protection on `main`: `checks`, `contract`, and `image` required; no force pushes or deletions
 - [x] Repository rename to `rag-three-ways` and default branch `main`
 
 ## Verify in 10 minutes
@@ -59,6 +62,10 @@ For the full showcase:
 pnpm stack:up       # seven services, then open http://localhost:8080
 pnpm stack:down
 ```
+
+`--wait` returns only after the three stores and three APIs are healthy; the showcase starts
+last. The smallest readiness check is
+`docker compose up -d --build --wait postgres api-postgres`.
 
 `pnpm test:int` empties and re-seeds the stores it points at. Never run it against data you want
 to keep. The fixture embedder keeps the suite offline and deterministic.
@@ -112,6 +119,8 @@ Read these first:
 11. [0027](../memory/adrs/0027-coverage-scope.md) — what coverage measures.
 12. [0028](../memory/adrs/0028-showcase-illustrated-tour.md) — the illustrated showcase.
 13. [0029](../memory/adrs/0029-static-showcase-on-github-pages.md) — Pages preview, local live mode.
+14. [0030](../memory/adrs/0030-dependabot-for-dependencies.md) — weekly dependency updates.
+15. [0031](../memory/adrs/0031-api-readiness-healthchecks.md) — ordered startup with healthchecks.
 
 ADR 0003 is superseded by 0019; ADR 0007 is superseded by 0018. The index has the full status.
 
@@ -142,6 +151,8 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 - No metrics, traces, or request IDs. Logging is console output.
 - No rate limiting. `POST /api/v1/chunk` and every search embed text on the CPU.
 - The showcase is a demo, not monitoring. When an API is down it shows the recorded sample.
+- `GET /health` reports the process, store name, and embedder. It does not ping the store after
+  boot; a store that fails later shows up on the next search.
 - The Pages build is sample-only: HTTPS cannot call the local HTTP APIs. Live retrieval requires
   the local stack (ADR 0029).
 
@@ -162,7 +173,7 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 | Pinned runtimes and images | Node 26, pnpm 12.25.1, and the store tags are exact; older environments fail | `.nvmrc`, `packageManager`, and compose tags are the contract. Upgrade deliberately |
 | Port collisions | 3001–3003, 5432, 27017, 6333–6334, 8080, and 5173 are fixed defaults | Change `PORT` and compose mappings; the showcase expects the API ports |
 | CI cost and time | The contract job pulls a 669 MB source image and starts three stores; no layer cache | Acceptable for now; add `type=gha` cache if it becomes noisy (ADR 0026) |
-| No branch protection | A direct push can put a red commit on `main` | Enable branch protection with the three CI jobs as required checks |
+| Branch protection scope | `main` requires the three CI jobs, but admins can bypass and the branch need not be up to date | Deliberate for a solo maintainer; turn on `enforce_admins` and strict checks when a second maintainer joins |
 | Recorded sample goes stale | The hosted preview reads the committed `RECORDED` data | Refresh it when the corpus or sample query changes |
 | Public exposure | Wildcard CORS, no auth, CPU-bound embedding | Keep it local; put auth, limits, and an origin allowlist in front before exposing it |
 | Corpus licensing | Article text is CC BY-SA 4.0; code is MIT | Keep `corpus/LICENSE` and `SOURCES.md` with any redistribution; share-alike applies to the text |
@@ -171,9 +182,8 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 
 ### P1 — repository hygiene
 
-- Enable branch protection on `main` with the CI jobs as required checks.
-- Add the CI badge to the README.
-- Add Dependabot or Renovate for npm packages, Docker images, and GitHub Actions.
+- Review the Dependabot queue after each weekly run; merge dev dependency and action bumps once
+  CI passes, and give store image majors a deliberate read (ADR 0030).
 - Add a reset/reseed command or document the exact store-specific reset procedure.
 - Add request logging with request IDs and a `/metrics` endpoint.
 
@@ -185,7 +195,6 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
   `prefers-reduced-motion`.
 - Before recording: 3/3 APIs live, responsive at mobile and desktop widths, no layout shift,
   correct badges, and a visible fallback when an API is down.
-- Add healthchecks for the three API services and make the showcase wait for them.
 - Benchmark seed time and p50/p95 search latency per store on the same corpus.
 - Add a query-embedding cache if repeated queries become common.
 
@@ -231,6 +240,10 @@ gh repo edit christianjtr/rag-three-ways \
 
 **Website:** `https://christianjtr.github.io/rag-three-ways/`; the API stays local.
 
+**Branch protection:** `main` requires `checks`, `contract`, and `image`. Force pushes and
+deletions are off. Admins may bypass, and strict up-to-date is off so a green branch does not need
+a rebase after every merge.
+
 **Social preview:** use a still from the showcase once the GIFs exist. Until then, the default is
 fine.
 
@@ -238,7 +251,8 @@ fine.
 
 1. Run the verification commands above and confirm the CI baseline.
 2. Read the decisions in the reading order above.
-3. Pick one P1 item; branch protection and dependency automation give the most value per hour.
+3. Pick one P1 item. Request logging and the reset command are the highest-value next steps; the
+   dependency queue is already automated.
 4. If you change architecture, stack, dependencies, or approach, add a new ADR in the same pull
    request. Existing ADRs are immutable.
 5. If you change the corpus, regenerate `SOURCES.md` and reset the stores before testing.
