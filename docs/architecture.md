@@ -23,6 +23,10 @@ One API process, three storage engines, one contract.
 only module that knows all three exist. `http/` depends on `Store` too, so route tests run against
 an in-memory fake.
 
+Compose orders the startup with healthchecks. Each API waits for its store, and the showcase
+waits for all three APIs to answer `GET /health`. The API listens only after `store.init()` and
+the first seed, so a healthy API is also a seeded one (ADR 0031).
+
 ## Query path
 
 ```

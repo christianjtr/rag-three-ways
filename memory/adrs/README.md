@@ -45,3 +45,4 @@ durable decisions that outlive the chat.
 | [0028](./0028-showcase-illustrated-tour.md) | Illustrated showcase with arcade accents | Accepted |
 | [0029](./0029-static-showcase-on-github-pages.md) | Static showcase on GitHub Pages, live comparison locally | Accepted |
 | [0030](./0030-dependabot-for-dependencies.md) | Dependabot keeps npm, Docker, and Actions current | Accepted |
+| [0031](./0031-api-readiness-healthchecks.md) | API readiness healthchecks order the compose stack | Accepted |

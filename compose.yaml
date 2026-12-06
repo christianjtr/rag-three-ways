@@ -9,6 +9,20 @@ x-api: &api
   environment: &api-env
     EMBEDDER: onnx
     MODEL_CACHE_DIR: /app/.cache/models
+  healthcheck:
+    # The API listens only after store.init() and the first seed, so /health is a readiness probe.
+    test:
+      - CMD
+      - node
+      - -e
+      - >-
+        fetch('http://127.0.0.1:' + process.env.PORT + '/health')
+        .then((response) => process.exit(response.ok ? 0 : 1))
+        .catch(() => process.exit(1))
+    interval: 5s
+    timeout: 3s
+    retries: 10
+    start_period: 90s
 
 services:
   postgres:
@@ -110,9 +124,12 @@ services:
     ports:
       - "8080:80"
     depends_on:
-      - api-postgres
-      - api-mongo
-      - api-qdrant
+      api-postgres:
+        condition: service_healthy
+      api-mongo:
+        condition: service_healthy
+      api-qdrant:
+        condition: service_healthy
 
 volumes:
   pgdata:
