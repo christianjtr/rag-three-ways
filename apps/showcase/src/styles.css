@@ -5,7 +5,7 @@
   --card: #fbf6ee;
   --ink: #1d1b18;
   --ink-soft: #4a443b;
-  --muted: #6b6459;
+  --muted: #5f584e;
   --line: #ddd3c5;
   --line-2: #c9bda9;
   --yellow: #ffd447;
@@ -22,6 +22,8 @@
   --mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+/* Type scale: 11px micro, 12px labels, 13px captions, 14px secondary, 15–16px body. */
 
 * {
   box-sizing: border-box;
@@ -42,7 +44,7 @@ body {
   min-height: 100svh;
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   background:
     radial-gradient(ellipse at 8% -4%, rgb(255 212 71 / 22%), transparent 42%),
@@ -126,7 +128,7 @@ code {
   border: 2px solid var(--ink);
   background: var(--yellow);
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   text-decoration: none;
 }
 
@@ -164,7 +166,7 @@ code {
   gap: 0.55rem;
   flex-shrink: 0;
   font-family: var(--mono);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   text-decoration: none;
@@ -198,14 +200,14 @@ code {
   border-radius: 7px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .chapter-nav a span {
   color: var(--muted);
-  font-size: 0.6rem;
+  font-size: 0.8125rem;
 }
 
 .chapter-nav a:hover {
@@ -227,7 +229,7 @@ code {
   padding-bottom: 0.1rem;
   border-bottom: 1px solid var(--line-2);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   text-decoration: none;
 }
 
@@ -268,7 +270,7 @@ code {
 .kicker {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -294,7 +296,7 @@ code {
   border-radius: 50%;
   background: var(--sheet);
   color: var(--ink);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   letter-spacing: 0;
 }
 
@@ -340,7 +342,7 @@ h1 {
   box-shadow: 3px 3px 0 var(--ink);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-decoration: none;
@@ -361,7 +363,7 @@ h1 {
   margin-top: 0.9rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.63rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.03em;
 }
 
@@ -388,7 +390,7 @@ h1 {
 .hero-stats span {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -405,15 +407,15 @@ h1 {
 .hero-art .art-title {
   fill: var(--ink);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .hero-art .art-mono {
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.09em;
+  font-size: 11px;
+  letter-spacing: 0.05em;
 }
 
 .hero-art .art-muted {
@@ -438,7 +440,7 @@ h1 {
   padding: 0.6rem 0;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.16em;
   white-space: nowrap;
 }
@@ -486,7 +488,7 @@ h2 {
   padding-top: 0.1rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -494,7 +496,7 @@ h2 {
 
 .plain p {
   color: var(--ink-soft);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
 
@@ -549,7 +551,7 @@ h2 {
   display: none;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -563,9 +565,9 @@ h2 {
 }
 
 .tour-hint {
-  color: var(--line-2);
+  color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
 }
 
 .tour-copy {
@@ -582,7 +584,7 @@ h2 {
 
 .tour-copy article p {
   color: var(--ink-soft);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
 }
 
@@ -608,7 +610,7 @@ h2 {
   box-shadow: 2px 2px 0 var(--line-2);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
@@ -644,7 +646,7 @@ h2 {
   background: transparent;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: 0.8125rem;
 }
 
 .tour-dot:hover {
@@ -662,7 +664,7 @@ h2 {
   margin-top: 1rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.03em;
   text-align: center;
 }
@@ -743,7 +745,7 @@ h2 {
 
 .loop-node strong {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -752,7 +754,7 @@ h2 {
   overflow: hidden;
   max-width: 100%;
   color: var(--muted);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -775,7 +777,7 @@ h2 {
   gap: 1rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -799,7 +801,7 @@ h2 {
 .answer-card figcaption {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.63rem;
+  font-size: 0.8125rem;
 }
 
 .answer-card figcaption a {
@@ -831,7 +833,7 @@ h2 {
   margin-bottom: 0.65rem;
   color: var(--blue);
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.07em;
 }
 
@@ -841,7 +843,7 @@ h2 {
 
 .chunk-source p {
   color: var(--ink-soft);
-  font-size: 0.86rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
 }
 
@@ -917,7 +919,7 @@ h2 {
   display: block;
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.02em;
 }
 
@@ -926,7 +928,7 @@ h2 {
   margin: 0.1rem 0 0.35rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.54rem;
+  font-size: 0.6875rem;
 }
 
 .chunk-overlap {
@@ -937,7 +939,7 @@ h2 {
   border-radius: 4px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.6875rem;
   opacity: 0.25;
   transition: opacity 0.2s ease, background 0.2s ease;
 }
@@ -951,7 +953,7 @@ h2 {
 
 .chunk-card p {
   color: var(--ink-soft);
-  font-size: 0.74rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1022,7 +1024,7 @@ h2 {
 .meaning-map .map-label {
   fill: var(--ink);
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.01em;
 }
 
@@ -1034,7 +1036,7 @@ h2 {
 .mini-points text {
   fill: var(--muted);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.02em;
 }
 
@@ -1059,7 +1061,7 @@ h2 {
   margin-bottom: 0.4rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.6875rem;
 }
 
 .vector-tag {
@@ -1071,7 +1073,7 @@ h2 {
   margin-top: 0.4rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.6875rem;
   line-height: 1.45;
 }
 
@@ -1102,7 +1104,7 @@ h2 {
   border-radius: 11px;
   background: var(--yellow-soft);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
 }
 
 .same-label {
@@ -1181,7 +1183,7 @@ h2 {
   background: var(--store-soft);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -1189,7 +1191,7 @@ h2 {
 .store-sub {
   margin: 0.2rem 1rem 0.75rem;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
 }
 
 .mini-canvas {
@@ -1216,7 +1218,7 @@ h2 {
   border-radius: 6px;
   background: var(--card);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.6875rem;
 }
 
 .mini-row {
@@ -1256,7 +1258,7 @@ h2 {
   border-radius: 6px;
   background: var(--card);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.6875rem;
   line-height: 1.75;
 }
 
@@ -1282,7 +1284,7 @@ h2 {
 .mini-caption {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.5rem;
+  font-size: 0.625rem;
   letter-spacing: 0.02em;
   text-align: center;
 }
@@ -1306,13 +1308,13 @@ h2 {
 .vault-facts dt {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
 .vault-facts dd {
-  font-size: 0.72rem;
+  font-size: 0.875rem;
 }
 
 .store-when {
@@ -1321,7 +1323,7 @@ h2 {
   padding-top: 0.7rem;
   border-top: 1px dashed var(--line);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1329,7 +1331,7 @@ h2 {
 .verdict-note {
   margin-top: 1rem;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   text-align: center;
 }
@@ -1341,7 +1343,7 @@ h2 {
 .verdict-note {
   margin-top: 0.25rem;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.8125rem;
 }
 
 /* Live ------------------------------------------------------------------- */
@@ -1361,7 +1363,7 @@ h2 {
 .query-bar label {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1374,7 +1376,7 @@ h2 {
   outline: none;
   background: transparent;
   color: var(--ink);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .query-bar input:focus {
@@ -1389,7 +1391,7 @@ h2 {
   background: var(--yellow);
   box-shadow: 2px 2px 0 var(--ink);
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -1414,7 +1416,7 @@ h2 {
 .presets-label {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1426,7 +1428,7 @@ h2 {
   background: var(--sheet);
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.6rem;
+  font-size: 0.8125rem;
 }
 
 .chip:hover {
@@ -1440,7 +1442,7 @@ h2 {
   margin: 0.9rem 0 0.4rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.03em;
 }
 
@@ -1451,7 +1453,7 @@ h2 {
   border-radius: 8px;
   background: var(--sheet);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
 }
 
@@ -1493,7 +1495,7 @@ h2 {
   border-radius: 999px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1542,7 +1544,7 @@ h2 {
   background: var(--store-soft);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
@@ -1553,7 +1555,7 @@ h2 {
 .hit-title {
   display: block;
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.3;
   text-decoration: none;
@@ -1570,7 +1572,7 @@ h2 {
   overflow: hidden;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.54rem;
+  font-size: 0.6875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1601,7 +1603,7 @@ h2 {
   min-width: 2.6rem;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.54rem;
+  font-size: 0.6875rem;
   text-align: right;
 }
 
@@ -1609,14 +1611,14 @@ h2 {
   padding: 0.7rem 0;
   border-top: 1px dashed var(--line);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
 }
 
 .legend {
   margin-top: 1.3rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--line);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
 }
 
@@ -1635,7 +1637,7 @@ h2 {
   border-radius: 8px;
   background: var(--pink-soft);
   color: var(--ink);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
 /* System ----------------------------------------------------------------- */
@@ -1670,7 +1672,7 @@ h2 {
 .diagram-tag {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.56rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1678,7 +1680,7 @@ h2 {
 
 .diagram-head h3 {
   font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   letter-spacing: -0.02em;
   text-align: right;
 }
@@ -1708,22 +1710,22 @@ h2 {
 }
 
 .sys-title {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .sys-label {
-  font-size: 9px;
+  font-size: 10px;
   fill: var(--ink-soft);
 }
 
 .sys-sub {
-  font-size: 8.5px;
+  font-size: 10px;
   fill: var(--muted);
 }
 
 .sys-tag {
-  font-size: 7.8px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1731,7 +1733,7 @@ h2 {
 }
 
 .sys-num {
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   fill: var(--paper);
 }
@@ -1739,7 +1741,7 @@ h2 {
 .diagram-foot {
   margin-top: 0.8rem;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1764,7 +1766,7 @@ h2 {
 .diagram-key dt {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1772,7 +1774,7 @@ h2 {
 
 .diagram-key dd {
   color: var(--ink-soft);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
 }
 
 .diagram-key code {
@@ -1793,7 +1795,7 @@ h2 {
   gap: 0.45rem;
   align-items: baseline;
   color: var(--ink-soft);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
 }
 
@@ -1808,7 +1810,7 @@ h2 {
   background: var(--sheet);
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.6875rem;
   font-weight: 700;
 }
 
@@ -1835,7 +1837,7 @@ h2 {
 .requirements-grid dt {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.56rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1843,7 +1845,7 @@ h2 {
 
 .requirements-grid dd {
   color: var(--ink-soft);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1856,15 +1858,19 @@ h2 {
   background: var(--sheet);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   line-height: 1.7;
 }
 
 .requirements-note {
   margin-top: 0.7rem;
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   line-height: 1.55;
+}
+
+.requirements-note code {
+  white-space: nowrap;
 }
 
 .hosted-note {
@@ -1879,7 +1885,7 @@ h2 {
 .system-more {
   margin-top: 1.1rem;
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
 }
 
 .system-more a {
@@ -1924,7 +1930,7 @@ h2 {
   margin-bottom: 0.35rem;
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   font-weight: 800;
   letter-spacing: 0.1em;
 }
@@ -1935,7 +1941,7 @@ h2 {
 
 .footer-brand p:last-child {
   max-width: 46ch;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -1949,7 +1955,7 @@ h2 {
   padding-bottom: 0.1rem;
   border-bottom: 1px solid var(--line-2);
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   text-decoration: none;
 }
 
@@ -1969,14 +1975,14 @@ h2 {
 .footer-words dt {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .footer-words dd {
   margin-top: 0.15rem;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1990,7 +1996,7 @@ h2 {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.56rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -2136,10 +2142,6 @@ h2 {
     max-width: 340px;
   }
 
-  .same-strip {
-    font-size: 0.58rem;
-  }
-
   .footer-words {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2221,9 +2223,5 @@ h2 {
 
   .footer-legal {
     flex-direction: column;
-  }
-
-  .chunk-source p {
-    font-size: 0.82rem;
   }
 }

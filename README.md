@@ -57,13 +57,21 @@ framework.
 
 ## Quickstart
 
-Requires Node 26 (`.nvmrc`), pnpm 12.25.1 (Corepack), and Docker with Compose v2 for the real
-stores. Plan for 8 GB of RAM (16 GB recommended for all three stores), ~6 GB of free disk, and
-network access on the first run for the Docker images and the 87 MB ONNX model. Ports 3001–3003,
-5432, 27017, 6333–6334, 8080, and 5173 are fixed defaults.
+`pnpm install` once. Pick a path:
+
+| Path | Needs | Command | Open |
+| --- | --- | --- | --- |
+| No Docker | Node 26, pnpm 12.25.1 | `pnpm dev:memory` | http://localhost:5173 |
+| One real store | + Docker Engine/Compose v2, 8 GB RAM | `pnpm dev:postgres` (or `mongo`, `qdrant`) | http://localhost:5173 |
+| Full stack | + 16 GB RAM, ~6 GB disk | `pnpm stack:up` | http://localhost:8080 |
+
+Node 26 is pinned in `.nvmrc`; pnpm 12.25.1 comes from Corepack. Docker is only needed for the
+real stores. The first run downloads the Docker images and the 87 MB ONNX model; later runs
+reuse the model cache and store volumes. Ports 3001–3003, 5432, 27017, 6333–6334, 8080, and 5173
+are fixed defaults. Check `node -v`, `pnpm -v`, and `docker compose version` before the first
+run.
 
 ```bash
-pnpm install
 pnpm dev            # API only, in-memory store
 pnpm dev:memory     # API + showcase on http://localhost:5173
 ```
