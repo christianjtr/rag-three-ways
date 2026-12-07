@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T01:44:25.322Z",
-  "gitSha": "22ad5d0a32f89c82c7dabe593a00a8c2169f2ae2",
+  "generatedAt": "2026-12-07T00:43:42.296Z",
+  "gitSha": "e0e7a676d3f8f2238487966c93080d748da33605",
   "environment": {
     "platform": "darwin",
     "arch": "arm64",
@@ -26,12 +26,12 @@
       "recallAt5": 0.6777777777777777,
       "mrr": 0.6694444444444444,
       "latency": {
-        "p50": 105.73062499999924,
-        "p95": 112.51033400000006
+        "p50": 17.368667000000187,
+        "p95": 24.463874999999916
       },
       "serverTookMs": {
-        "p50": 99,
-        "p95": 108
+        "p50": 14,
+        "p95": 22
       },
       "topKFill": 1
     },
@@ -39,12 +39,12 @@
       "recallAt5": 0.6777777777777777,
       "mrr": 0.6694444444444444,
       "latency": {
-        "p50": 104.54391699999996,
-        "p95": 202.503291
+        "p50": 17.095833000000084,
+        "p95": 25.321249999999992
       },
       "serverTookMs": {
-        "p50": 100,
-        "p95": 196
+        "p50": 14,
+        "p95": 22
       },
       "topKFill": 1
     },
@@ -52,12 +52,12 @@
       "recallAt5": 0.6777777777777777,
       "mrr": 0.6694444444444444,
       "latency": {
-        "p50": 78.84687500000018,
-        "p95": 182.04816699999992
+        "p50": 15.750375000000076,
+        "p95": 29.249791999999843
       },
       "serverTookMs": {
-        "p50": 75,
-        "p95": 177
+        "p50": 13,
+        "p95": 26
       },
       "topKFill": 1
     }
@@ -85,8 +85,8 @@
           ],
           "recallAt5": 0.5,
           "mrr": 1,
-          "latencyMs": 112.51033400000006,
-          "serverTookMs": 108,
+          "latencyMs": 18.265333999999996,
+          "serverTookMs": 14,
           "topKFill": true
         },
         "mongo": {
@@ -99,8 +99,8 @@
           ],
           "recallAt5": 0.5,
           "mrr": 1,
-          "latencyMs": 19.305082999999968,
-          "serverTookMs": 16,
+          "latencyMs": 25.321249999999992,
+          "serverTookMs": 22,
           "topKFill": true
         },
         "qdrant": {
@@ -113,8 +113,8 @@
           ],
           "recallAt5": 0.5,
           "mrr": 1,
-          "latencyMs": 69.96629099999996,
-          "serverTookMs": 67,
+          "latencyMs": 32.993041999999974,
+          "serverTookMs": 29,
           "topKFill": true
         }
       }
@@ -138,8 +138,8 @@
           ],
           "recallAt5": 0.6666666666666666,
           "mrr": 1,
-          "latencyMs": 112.02045900000007,
-          "serverTookMs": 108,
+          "latencyMs": 18.41245799999996,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "mongo": {
@@ -152,8 +152,8 @@
           ],
           "recallAt5": 0.6666666666666666,
           "mrr": 1,
-          "latencyMs": 12.575042000000167,
-          "serverTookMs": 9,
+          "latencyMs": 21.98591600000003,
+          "serverTookMs": 18,
           "topKFill": true
         },
         "qdrant": {
@@ -166,8 +166,8 @@
           ],
           "recallAt5": 0.6666666666666666,
           "mrr": 1,
-          "latencyMs": 74.25083300000006,
-          "serverTookMs": 71,
+          "latencyMs": 26.151166000000046,
+          "serverTookMs": 23,
           "topKFill": true
         }
       }
@@ -191,8 +191,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 107.67733300000009,
-          "serverTookMs": 105,
+          "latencyMs": 17.01925,
+          "serverTookMs": 14,
           "topKFill": true
         },
         "mongo": {
@@ -205,8 +205,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 110.74087500000019,
-          "serverTookMs": 100,
+          "latencyMs": 26.52270900000002,
+          "serverTookMs": 23,
           "topKFill": true
         },
         "qdrant": {
@@ -219,8 +219,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 82.4854170000001,
-          "serverTookMs": 80,
+          "latencyMs": 23.93950000000001,
+          "serverTookMs": 20,
           "topKFill": true
         }
       }
@@ -244,8 +244,8 @@
           ],
           "recallAt5": 0.3333333333333333,
           "mrr": 1,
-          "latencyMs": 17.731750000000147,
-          "serverTookMs": 15,
+          "latencyMs": 25.526207999999997,
+          "serverTookMs": 23,
           "topKFill": true
         },
         "mongo": {
@@ -258,8 +258,8 @@
           ],
           "recallAt5": 0.3333333333333333,
           "mrr": 1,
-          "latencyMs": 99.4977080000001,
-          "serverTookMs": 97,
+          "latencyMs": 18.27533299999999,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "qdrant": {
@@ -272,8 +272,8 @@
           ],
           "recallAt5": 0.3333333333333333,
           "mrr": 1,
-          "latencyMs": 84.19395800000007,
-          "serverTookMs": 80,
+          "latencyMs": 16.182500000000005,
+          "serverTookMs": 13,
           "topKFill": true
         }
       }
@@ -296,8 +296,8 @@
           ],
           "recallAt5": 0.5,
           "mrr": 1,
-          "latencyMs": 113.25099999999998,
-          "serverTookMs": 105,
+          "latencyMs": 18.46041600000001,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "mongo": {
@@ -310,8 +310,8 @@
           ],
           "recallAt5": 0.5,
           "mrr": 1,
-          "latencyMs": 104.54391699999996,
-          "serverTookMs": 100,
+          "latencyMs": 18.876458000000014,
+          "serverTookMs": 16,
           "topKFill": true
         },
         "qdrant": {
@@ -324,8 +324,8 @@
           ],
           "recallAt5": 0.5,
           "mrr": 1,
-          "latencyMs": 10.712958000000071,
-          "serverTookMs": 7,
+          "latencyMs": 15.756500000000017,
+          "serverTookMs": 13,
           "topKFill": true
         }
       }
@@ -348,8 +348,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.3333333333333333,
-          "latencyMs": 80.18762499999957,
-          "serverTookMs": 77,
+          "latencyMs": 18.573125000000005,
+          "serverTookMs": 16,
           "topKFill": true
         },
         "mongo": {
@@ -362,8 +362,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.3333333333333333,
-          "latencyMs": 109.73187499999995,
-          "serverTookMs": 106,
+          "latencyMs": 18.65204200000005,
+          "serverTookMs": 16,
           "topKFill": true
         },
         "qdrant": {
@@ -376,8 +376,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.3333333333333333,
-          "latencyMs": 78.81470799999988,
-          "serverTookMs": 75,
+          "latencyMs": 19.166832999999997,
+          "serverTookMs": 16,
           "topKFill": true
         }
       }
@@ -400,8 +400,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 21.46900000000005,
-          "serverTookMs": 19,
+          "latencyMs": 21.093917000000033,
+          "serverTookMs": 18,
           "topKFill": true
         },
         "mongo": {
@@ -414,8 +414,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 101.64416699999992,
-          "serverTookMs": 98,
+          "latencyMs": 18.434708,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "qdrant": {
@@ -428,8 +428,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 182.04816699999992,
-          "serverTookMs": 177,
+          "latencyMs": 12.752583999999956,
+          "serverTookMs": 8,
           "topKFill": true
         }
       }
@@ -453,8 +453,8 @@
           ],
           "recallAt5": 0.3333333333333333,
           "mrr": 1,
-          "latencyMs": 109.10654199999999,
-          "serverTookMs": 100,
+          "latencyMs": 19.817083000000025,
+          "serverTookMs": 17,
           "topKFill": true
         },
         "mongo": {
@@ -467,8 +467,8 @@
           ],
           "recallAt5": 0.3333333333333333,
           "mrr": 1,
-          "latencyMs": 208.00854200000003,
-          "serverTookMs": 202,
+          "latencyMs": 18.23787500000003,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "qdrant": {
@@ -481,8 +481,8 @@
           ],
           "recallAt5": 0.3333333333333333,
           "mrr": 1,
-          "latencyMs": 84.23029200000019,
-          "serverTookMs": 81,
+          "latencyMs": 14.646332999999913,
+          "serverTookMs": 12,
           "topKFill": true
         }
       }
@@ -505,8 +505,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.25,
-          "latencyMs": 103.55500000000029,
-          "serverTookMs": 98,
+          "latencyMs": 13.31395800000007,
+          "serverTookMs": 10,
           "topKFill": true
         },
         "mongo": {
@@ -519,8 +519,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.25,
-          "latencyMs": 16.67929200000026,
-          "serverTookMs": 11,
+          "latencyMs": 15.364458000000013,
+          "serverTookMs": 12,
           "topKFill": true
         },
         "qdrant": {
@@ -533,8 +533,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.25,
-          "latencyMs": 173.17700000000013,
-          "serverTookMs": 169,
+          "latencyMs": 16.859959000000003,
+          "serverTookMs": 14,
           "topKFill": true
         }
       }
@@ -557,8 +557,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.5,
-          "latencyMs": 18.008542000000034,
-          "serverTookMs": 14,
+          "latencyMs": 12.00283300000001,
+          "serverTookMs": 9,
           "topKFill": true
         },
         "mongo": {
@@ -571,8 +571,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.5,
-          "latencyMs": 100.84908399999995,
-          "serverTookMs": 98,
+          "latencyMs": 19.064250000000015,
+          "serverTookMs": 17,
           "topKFill": true
         },
         "qdrant": {
@@ -585,8 +585,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.5,
-          "latencyMs": 81.09954100000004,
-          "serverTookMs": 78,
+          "latencyMs": 15.126374999999939,
+          "serverTookMs": 11,
           "topKFill": true
         }
       }
@@ -609,8 +609,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 22.965624999999818,
-          "serverTookMs": 12,
+          "latencyMs": 13.758916999999997,
+          "serverTookMs": 10,
           "topKFill": true
         },
         "mongo": {
@@ -623,8 +623,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 202.503291,
-          "serverTookMs": 196,
+          "latencyMs": 17.873542000000043,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "qdrant": {
@@ -637,8 +637,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 75.44054199999982,
-          "serverTookMs": 71,
+          "latencyMs": 14.194124999999985,
+          "serverTookMs": 11,
           "topKFill": true
         }
       }
@@ -661,8 +661,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 107.06050000000005,
-          "serverTookMs": 104,
+          "latencyMs": 13.414250000000038,
+          "serverTookMs": 11,
           "topKFill": true
         },
         "mongo": {
@@ -675,8 +675,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 118.3970419999996,
-          "serverTookMs": 114,
+          "latencyMs": 12.937584000000015,
+          "serverTookMs": 10,
           "topKFill": true
         },
         "qdrant": {
@@ -689,8 +689,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 172.85154199999943,
-          "serverTookMs": 168,
+          "latencyMs": 14.218582999999967,
+          "serverTookMs": 12,
           "topKFill": true
         }
       }
@@ -714,8 +714,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 110.31870900000013,
-          "serverTookMs": 105,
+          "latencyMs": 13.551375000000007,
+          "serverTookMs": 10,
           "topKFill": true
         },
         "mongo": {
@@ -728,8 +728,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 20.32091700000001,
-          "serverTookMs": 17,
+          "latencyMs": 14.975209000000063,
+          "serverTookMs": 12,
           "topKFill": true
         },
         "qdrant": {
@@ -742,8 +742,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 73.17174999999952,
-          "serverTookMs": 69,
+          "latencyMs": 15.601999999999975,
+          "serverTookMs": 13,
           "topKFill": true
         }
       }
@@ -766,8 +766,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.5,
-          "latencyMs": 105.73062499999924,
-          "serverTookMs": 101,
+          "latencyMs": 11.87783300000001,
+          "serverTookMs": 9,
           "topKFill": true
         },
         "mongo": {
@@ -780,8 +780,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.5,
-          "latencyMs": 114.08587500000067,
-          "serverTookMs": 111,
+          "latencyMs": 16.304624999999987,
+          "serverTookMs": 14,
           "topKFill": true
         },
         "qdrant": {
@@ -794,8 +794,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.5,
-          "latencyMs": 78.84687500000018,
-          "serverTookMs": 75,
+          "latencyMs": 12.738375000000019,
+          "serverTookMs": 9,
           "topKFill": true
         }
       }
@@ -821,8 +821,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 109.3967500000008,
-          "serverTookMs": 104,
+          "latencyMs": 13.85529100000008,
+          "serverTookMs": 11,
           "topKFill": true
         },
         "mongo": {
@@ -835,8 +835,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 113.74612499999967,
-          "serverTookMs": 108,
+          "latencyMs": 15.288041000000021,
+          "serverTookMs": 11,
           "topKFill": true
         },
         "qdrant": {
@@ -849,8 +849,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 80.10158299999966,
-          "serverTookMs": 76,
+          "latencyMs": 16.420916000000034,
+          "serverTookMs": 14,
           "topKFill": true
         }
       }
@@ -873,8 +873,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 105.74633300000005,
-          "serverTookMs": 99,
+          "latencyMs": 17.77595800000006,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "mongo": {
@@ -887,8 +887,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 114.12675000000036,
-          "serverTookMs": 109,
+          "latencyMs": 15.353458000000046,
+          "serverTookMs": 13,
           "topKFill": true
         },
         "qdrant": {
@@ -901,8 +901,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 13.160250000000815,
-          "serverTookMs": 7,
+          "latencyMs": 11.776082999999971,
+          "serverTookMs": 9,
           "topKFill": true
         }
       }
@@ -925,8 +925,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 69.34137499999997,
-          "serverTookMs": 66,
+          "latencyMs": 15.102624999999989,
+          "serverTookMs": 12,
           "topKFill": true
         },
         "mongo": {
@@ -939,8 +939,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 114.12179199999991,
-          "serverTookMs": 102,
+          "latencyMs": 18.482083999999986,
+          "serverTookMs": 16,
           "topKFill": true
         },
         "qdrant": {
@@ -953,8 +953,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 11.2622080000001,
-          "serverTookMs": 8,
+          "latencyMs": 12.901749999999993,
+          "serverTookMs": 11,
           "topKFill": true
         }
       }
@@ -976,8 +976,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.5,
-          "latencyMs": 73.51074999999946,
-          "serverTookMs": 71,
+          "latencyMs": 11.962417000000187,
+          "serverTookMs": 9,
           "topKFill": true
         },
         "mongo": {
@@ -990,8 +990,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.5,
-          "latencyMs": 12.927375000000211,
-          "serverTookMs": 8,
+          "latencyMs": 17.404749999999922,
+          "serverTookMs": 14,
           "topKFill": true
         },
         "qdrant": {
@@ -1004,8 +1004,8 @@
           ],
           "recallAt5": 1,
           "mrr": 0.5,
-          "latencyMs": 181.02500000000055,
-          "serverTookMs": 177,
+          "latencyMs": 14.371416999999838,
+          "serverTookMs": 11,
           "topKFill": true
         }
       }
@@ -1027,8 +1027,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 16.184708000000683,
-          "serverTookMs": 13,
+          "latencyMs": 17.368667000000187,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "mongo": {
@@ -1041,8 +1041,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 102.45379199999934,
-          "serverTookMs": 100,
+          "latencyMs": 10.58416699999998,
+          "serverTookMs": 8,
           "topKFill": true
         },
         "qdrant": {
@@ -1055,8 +1055,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 8.162833000000319,
-          "serverTookMs": 6,
+          "latencyMs": 21.12154200000009,
+          "serverTookMs": 17,
           "topKFill": true
         }
       }
@@ -1078,8 +1078,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 84.26979200000005,
-          "serverTookMs": 81,
+          "latencyMs": 11.437625000000025,
+          "serverTookMs": 9,
           "topKFill": true
         },
         "mongo": {
@@ -1092,8 +1092,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 111.3779170000007,
-          "serverTookMs": 107,
+          "latencyMs": 9.88520799999992,
+          "serverTookMs": 7,
           "topKFill": true
         },
         "qdrant": {
@@ -1106,8 +1106,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 80.07875000000058,
-          "serverTookMs": 74,
+          "latencyMs": 15.066332999999986,
+          "serverTookMs": 12,
           "topKFill": true
         }
       }
@@ -1129,8 +1129,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 111.84450000000015,
-          "serverTookMs": 105,
+          "latencyMs": 16.230749999999944,
+          "serverTookMs": 13,
           "topKFill": true
         },
         "mongo": {
@@ -1143,8 +1143,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 103.99804200000017,
-          "serverTookMs": 100,
+          "latencyMs": 12.0698339999999,
+          "serverTookMs": 8,
           "topKFill": true
         },
         "qdrant": {
@@ -1157,8 +1157,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 13.38904199999979,
-          "serverTookMs": 9,
+          "latencyMs": 16.219749999999976,
+          "serverTookMs": 13,
           "topKFill": true
         }
       }
@@ -1180,8 +1180,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 75.95749999999953,
-          "serverTookMs": 72,
+          "latencyMs": 16.403833000000077,
+          "serverTookMs": 13,
           "topKFill": true
         },
         "mongo": {
@@ -1194,8 +1194,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 120.3506669999997,
-          "serverTookMs": 117,
+          "latencyMs": 24.911584000000175,
+          "serverTookMs": 22,
           "topKFill": true
         },
         "qdrant": {
@@ -1208,8 +1208,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 72.5003340000003,
-          "serverTookMs": 70,
+          "latencyMs": 15.750375000000076,
+          "serverTookMs": 14,
           "topKFill": true
         }
       }
@@ -1231,8 +1231,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 21.499667000000045,
-          "serverTookMs": 19,
+          "latencyMs": 19.888625000000047,
+          "serverTookMs": 18,
           "topKFill": true
         },
         "mongo": {
@@ -1245,8 +1245,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 9.024916000000303,
-          "serverTookMs": 7,
+          "latencyMs": 15.562417000000096,
+          "serverTookMs": 13,
           "topKFill": true
         },
         "qdrant": {
@@ -1259,8 +1259,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 71.3902909999997,
-          "serverTookMs": 69,
+          "latencyMs": 15.212375000000065,
+          "serverTookMs": 13,
           "topKFill": true
         }
       }
@@ -1281,8 +1281,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 16.5726250000007,
-          "serverTookMs": 12,
+          "latencyMs": 24.463874999999916,
+          "serverTookMs": 22,
           "topKFill": true
         },
         "mongo": {
@@ -1294,8 +1294,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 105.70670900000005,
-          "serverTookMs": 103,
+          "latencyMs": 16.30008299999986,
+          "serverTookMs": 14,
           "topKFill": true
         },
         "qdrant": {
@@ -1307,8 +1307,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 74.23225000000002,
-          "serverTookMs": 71,
+          "latencyMs": 20.515750000000025,
+          "serverTookMs": 17,
           "topKFill": true
         }
       }
@@ -1330,8 +1330,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 107.04175000000032,
-          "serverTookMs": 104,
+          "latencyMs": 22.738875000000007,
+          "serverTookMs": 20,
           "topKFill": true
         },
         "mongo": {
@@ -1344,8 +1344,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 111.35983399999986,
-          "serverTookMs": 108,
+          "latencyMs": 9.309582999999975,
+          "serverTookMs": 7,
           "topKFill": true
         },
         "qdrant": {
@@ -1358,8 +1358,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 81.44062500000018,
-          "serverTookMs": 78,
+          "latencyMs": 22.99808299999995,
+          "serverTookMs": 19,
           "topKFill": true
         }
       }
@@ -1381,8 +1381,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 106.56800000000021,
-          "serverTookMs": 104,
+          "latencyMs": 18.419083999999884,
+          "serverTookMs": 16,
           "topKFill": true
         },
         "mongo": {
@@ -1395,8 +1395,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 111.9047500000006,
-          "serverTookMs": 109,
+          "latencyMs": 17.29995800000006,
+          "serverTookMs": 14,
           "topKFill": true
         },
         "qdrant": {
@@ -1409,8 +1409,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 182.371709,
-          "serverTookMs": 178,
+          "latencyMs": 29.249791999999843,
+          "serverTookMs": 26,
           "topKFill": true
         }
       }
@@ -1432,8 +1432,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 108.54004199999963,
-          "serverTookMs": 103,
+          "latencyMs": 18.3219160000001,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "mongo": {
@@ -1446,8 +1446,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 110.05683299999964,
-          "serverTookMs": 105,
+          "latencyMs": 8.495541000000003,
+          "serverTookMs": 6,
           "topKFill": true
         },
         "qdrant": {
@@ -1460,8 +1460,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 84.20695799999976,
-          "serverTookMs": 81,
+          "latencyMs": 15.396792000000005,
+          "serverTookMs": 12,
           "topKFill": true
         }
       }
@@ -1483,8 +1483,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 108.46745800000099,
-          "serverTookMs": 101,
+          "latencyMs": 21.192624999999907,
+          "serverTookMs": 19,
           "topKFill": true
         },
         "mongo": {
@@ -1497,8 +1497,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 16.696334000000206,
-          "serverTookMs": 12,
+          "latencyMs": 17.570375000000013,
+          "serverTookMs": 15,
           "topKFill": true
         },
         "qdrant": {
@@ -1511,8 +1511,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 171.26837500000147,
-          "serverTookMs": 168,
+          "latencyMs": 16.88829099999998,
+          "serverTookMs": 15,
           "topKFill": true
         }
       }
@@ -1534,8 +1534,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 107.6174579999988,
-          "serverTookMs": 103,
+          "latencyMs": 14.641540999999961,
+          "serverTookMs": 12,
           "topKFill": true
         },
         "mongo": {
@@ -1548,8 +1548,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 14.175084000000425,
-          "serverTookMs": 11,
+          "latencyMs": 16.56549999999993,
+          "serverTookMs": 13,
           "topKFill": true
         },
         "qdrant": {
@@ -1562,8 +1562,8 @@
           ],
           "recallAt5": 0,
           "mrr": 0,
-          "latencyMs": 14.472959000000628,
-          "serverTookMs": 8,
+          "latencyMs": 18.700667000000067,
+          "serverTookMs": 16,
           "topKFill": true
         }
       }
@@ -1585,8 +1585,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 85.40379200000098,
-          "serverTookMs": 82,
+          "latencyMs": 18.11258399999997,
+          "serverTookMs": 16,
           "topKFill": true
         },
         "mongo": {
@@ -1599,8 +1599,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 10.30291600000055,
-          "serverTookMs": 7,
+          "latencyMs": 17.095833000000084,
+          "serverTookMs": 14,
           "topKFill": true
         },
         "qdrant": {
@@ -1613,8 +1613,8 @@
           ],
           "recallAt5": 1,
           "mrr": 1,
-          "latencyMs": 170.09875000000102,
-          "serverTookMs": 166,
+          "latencyMs": 14.26883399999997,
+          "serverTookMs": 11,
           "topKFill": true
         }
       }

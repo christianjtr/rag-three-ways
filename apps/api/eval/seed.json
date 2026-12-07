@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T01:44:13.915Z",
-  "gitSha": "22ad5d0a32f89c82c7dabe593a00a8c2169f2ae2",
+  "generatedAt": "2026-12-07T00:43:36.937Z",
+  "gitSha": "e0e7a676d3f8f2238487966c93080d748da33605",
   "environment": {
     "platform": "darwin",
     "arch": "arm64",
@@ -23,20 +23,20 @@
     "postgres": {
       "chunks": 2258,
       "documents": 48,
-      "totalMs": 28120.747375,
-      "chunksPerSecond": 80.2965856450677
+      "totalMs": 28650.839917,
+      "chunksPerSecond": 78.81095306599418
     },
     "mongo": {
       "chunks": 2258,
       "documents": 48,
-      "totalMs": 25555.456666,
-      "chunksPerSecond": 88.35686364408168
+      "totalMs": 26715.428541999998,
+      "chunksPerSecond": 84.52044841617051
     },
     "qdrant": {
       "chunks": 2258,
       "documents": 48,
-      "totalMs": 26446.368166000007,
-      "chunksPerSecond": 85.38034356274791
+      "totalMs": 26053.666500000007,
+      "chunksPerSecond": 86.66726427929058
     }
   }
 }

@@ -64,14 +64,14 @@ stores; only the store changes. The pipeline embeds the question, ranks chunks, 
 It does not ask an LLM to rewrite the query or generate a free-form answer.
 
 <!-- metrics:start -->
-Measured 2026-12-06 · darwin arm64 · Apple M2 Pro · 32 GB · Node v25.8.2
+Measured 2026-12-07 · darwin arm64 · Apple M2 Pro · 32 GB · Node v25.8.2
 Corpus: 48 documents · 2,258 chunks · 384 dimensions · Model: Xenova/all-MiniLM-L6-v2 @ 751bff3 · fp32 · cpu
 
 | Store | Recall@5 | MRR | p50 | p95 | Seed |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| PostgreSQL | 67.8% | 0.669 | 105.7 ms | 112.5 ms | 28.1 s |
-| MongoDB | 67.8% | 0.669 | 104.5 ms | 202.5 ms | 25.6 s |
-| Qdrant | 67.8% | 0.669 | 78.8 ms | 182.0 ms | 26.4 s |
+| PostgreSQL | 67.8% | 0.669 | 17.4 ms | 24.5 ms | 28.7 s |
+| MongoDB | 67.8% | 0.669 | 17.1 ms | 25.3 ms | 26.7 s |
+| Qdrant | 67.8% | 0.669 | 15.8 ms | 29.2 ms | 26.1 s |
 
 All three stores returned the same five documents for every one of the 30 questions.
 PostgreSQL and Qdrant use exact scans at this corpus size; MongoDB uses an approximate index. Scores are store-native and not comparable; document IDs and ranks are the comparison.
