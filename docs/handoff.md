@@ -6,7 +6,7 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 
 | Item | State |
 | --- | --- |
-| Baseline | `main` at the #33 merge (`89f91da`, 2026-12-07), plus this docs refresh |
+| Baseline | `main` at `d8d46bc` (2026-12-07), after #34 and the Dependabot batch |
 | Status | v1 complete; retrieval evidence published |
 | CI | Green on `main` after #33 (`checks`, `contract`, `image`, and Pages deploy); branch protection requires the three PR jobs |
 | Runtime | Node 26 (`.nvmrc`), pnpm 12.25.1 |
@@ -197,7 +197,7 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 | Branch protection scope | `main` requires the three CI jobs, but admins can bypass and the branch need not be up to date | Deliberate for a solo maintainer; turn on `enforce_admins` and strict checks when a second maintainer joins |
 | Recorded sample goes stale | The hosted preview reads the committed `RECORDED` data | `pnpm record:sample` regenerates it from a live 3/3 run and refuses corpus ids that do not exist |
 | Evaluation drift | Latency and rankings depend on the machine, the model revision, and the corpus | `results.json` records the host, model, corpus, commit, and raw per-question output; compare ranks and document ids, not scores |
-| Dependabot majors | TypeScript 7 and Vite 8 are open major bumps and can change the toolchain | Review majors separately from weekly patch/minor updates; keep CI green before merging |
+| Dependabot majors | TypeScript 7 is open but blocked: `typescript-eslint` refuses to load with TS 7.0 | Keep it open; merge once typescript-eslint supports the TS 7 API (tracking issue #10940) |
 | Public exposure | Wildcard CORS, no auth, CPU-bound embedding | Keep it local; put auth, limits, and an origin allowlist in front before exposing it |
 | Corpus licensing | Article text is CC BY-SA 4.0; code is MIT | Keep `corpus/LICENSE` and `SOURCES.md` with any redistribution; share-alike applies to the text |
 
@@ -207,7 +207,7 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 
 - Review the Dependabot queue after each weekly run; merge dev dependency and action bumps once
   CI passes, and give store image and toolchain majors a deliberate read (ADR 0030). TypeScript 7
-  and Vite 8 are the current major bumps.
+  is the one open major, blocked on typescript-eslint; the workflow and Vite bumps are merged.
 - Add request logging with request IDs and a `/metrics` endpoint.
 - Add the evaluation to CI on a runner with a persistent model cache and a seeded stack.
 
