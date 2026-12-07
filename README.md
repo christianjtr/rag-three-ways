@@ -130,6 +130,11 @@ scan exactly. MongoDB uses its vector index and could diverge at a larger scale.
 finding, not a bug. Scores are native to each engine, so compare ranks and document ids, never
 raw scores.
 
+![The live showcase on localhost:8080: all three cards measured, with the recorded metrics below](docs/assets/showcase-live.png)
+
+*Live 3/3 mode after `pnpm stack:up`: every card answered from its own store, and the measured
+table closes the chapter.*
+
 ## Quickstart
 
 `pnpm install` once. Pick a path:
@@ -266,6 +271,12 @@ The Pages workflow publishes the same page at
 sample-only mode. Pages is HTTPS and cannot call the local HTTP APIs, so the hosted copy hides
 the query form and shows the recorded results. Run `pnpm stack:up` and open
 `http://localhost:8080` for the live 3/3 comparison (ADR 0029).
+
+![The hosted showcase on GitHub Pages: hidden query form, recorded sample cards, and the published metrics](docs/assets/showcase-pages.png)
+
+*The hosted build at [christianjtr.github.io/rag-three-ways](https://christianjtr.github.io/rag-three-ways/):
+the query form is gone, every card says `Sample`, and the page states that the results are
+recorded. The live comparison above needs the local stack.*
 
 ## Why no generation?
 
