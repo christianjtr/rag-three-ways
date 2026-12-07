@@ -37,29 +37,8 @@ export const STORES: StoreInfo[] = [
   { key: 'qdrant', name: 'Qdrant', flavor: 'cosine · payload filter', port: 3003 },
 ];
 
-const WIKIPEDIA = 'https://en.wikipedia.org/wiki';
-
-/**
- * Committed sample so the retrieval scene explains itself without Docker.
- * Scores are deliberately different per store: they are native, not comparable.
- */
-export const RECORDED: Record<StoreKey, ResultRow[]> = {
-  postgres: [
-    { rank: 1, score: 0.8412, title: 'Super Mario Bros.', section: 'Overview', documentId: 'super-mario-bros', url: `${WIKIPEDIA}/Super_Mario_Bros.` },
-    { rank: 2, score: 0.832, title: 'The Legend of Zelda: Breath of the Wild', section: 'Gameplay', documentId: 'the-legend-of-zelda-breath-of-the-wild', url: `${WIKIPEDIA}/The_Legend_of_Zelda:_Breath_of_the_Wild` },
-    { rank: 3, score: 0.8187, title: 'Super Mario 64', section: 'Gameplay', documentId: 'super-mario-64', url: `${WIKIPEDIA}/Super_Mario_64` },
-  ],
-  mongo: [
-    { rank: 1, score: 0.9345, title: 'Super Mario Bros.', section: 'Overview', documentId: 'super-mario-bros', url: `${WIKIPEDIA}/Super_Mario_Bros.` },
-    { rank: 2, score: 0.9271, title: 'The Legend of Zelda: Breath of the Wild', section: 'Gameplay', documentId: 'the-legend-of-zelda-breath-of-the-wild', url: `${WIKIPEDIA}/The_Legend_of_Zelda:_Breath_of_the_Wild` },
-    { rank: 3, score: 0.9156, title: 'Super Mario 64', section: 'Gameplay', documentId: 'super-mario-64', url: `${WIKIPEDIA}/Super_Mario_64` },
-  ],
-  qdrant: [
-    { rank: 1, score: 0.9021, title: 'Super Mario Bros.', section: 'Overview', documentId: 'super-mario-bros', url: `${WIKIPEDIA}/Super_Mario_Bros.` },
-    { rank: 2, score: 0.8944, title: 'The Legend of Zelda: Breath of the Wild', section: 'Gameplay', documentId: 'the-legend-of-zelda-breath-of-the-wild', url: `${WIKIPEDIA}/The_Legend_of_Zelda:_Breath_of_the_Wild` },
-    { rank: 3, score: 0.8812, title: 'Super Mario 64', section: 'Gameplay', documentId: 'super-mario-64', url: `${WIKIPEDIA}/Super_Mario_64` },
-  ],
-};
+/** Committed sample so the retrieval scene explains itself without Docker. */
+export { RECORDED } from './recorded.ts';
 
 interface RawHit {
   rank?: unknown;

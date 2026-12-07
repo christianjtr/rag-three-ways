@@ -21,6 +21,7 @@
     "eval": "pnpm --filter @rag/api eval",
     "eval:seed": "pnpm --filter @rag/api eval:seed",
     "eval:report": "pnpm --filter @rag/api eval:report",
+    "record:sample": "pnpm --filter @rag/showcase record:sample",
     "openapi": "pnpm --filter @rag/api openapi",
     "dev": "pnpm --filter @rag/api dev",
     "dev:memory": "STORE=memory pnpm -r --parallel --filter @rag/api --filter @rag/showcase run dev",
