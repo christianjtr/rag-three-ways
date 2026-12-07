@@ -1,0 +1,1623 @@
+{
+  "generatedAt": "2026-12-07T00:43:42.296Z",
+  "gitSha": "e0e7a676d3f8f2238487966c93080d748da33605",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M2 Pro",
+    "memoryGb": 32,
+    "node": "v25.8.2"
+  },
+  "model": {
+    "id": "Xenova/all-MiniLM-L6-v2",
+    "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "dtype": "fp32",
+    "device": "cpu"
+  },
+  "corpus": {
+    "documents": 48,
+    "chunks": 2258,
+    "dimensions": 384
+  },
+  "topK": 25,
+  "documentWindow": 5,
+  "stores": {
+    "postgres": {
+      "recallAt5": 0.6777777777777777,
+      "mrr": 0.6694444444444444,
+      "latency": {
+        "p50": 17.368667000000187,
+        "p95": 24.463874999999916
+      },
+      "serverTookMs": {
+        "p50": 14,
+        "p95": 22
+      },
+      "topKFill": 1
+    },
+    "mongo": {
+      "recallAt5": 0.6777777777777777,
+      "mrr": 0.6694444444444444,
+      "latency": {
+        "p50": 17.095833000000084,
+        "p95": 25.321249999999992
+      },
+      "serverTookMs": {
+        "p50": 14,
+        "p95": 22
+      },
+      "topKFill": 1
+    },
+    "qdrant": {
+      "recallAt5": 0.6777777777777777,
+      "mrr": 0.6694444444444444,
+      "latency": {
+        "p50": 15.750375000000076,
+        "p95": 29.249791999999843
+      },
+      "serverTookMs": {
+        "p50": 13,
+        "p95": 26
+      },
+      "topKFill": 1
+    }
+  },
+  "queries": [
+    {
+      "id": "q01",
+      "query": "Which games did Nintendo develop?",
+      "relevant": [
+        "animal-crossing-new-horizons",
+        "donkey-kong",
+        "super-mario-64",
+        "super-mario-bros",
+        "the-legend-of-zelda",
+        "the-legend-of-zelda-breath-of-the-wild"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "super-mario-bros",
+            "donkey-kong",
+            "super-mario-64",
+            "space-invaders",
+            "final-fantasy-vii"
+          ],
+          "recallAt5": 0.5,
+          "mrr": 1,
+          "latencyMs": 18.265333999999996,
+          "serverTookMs": 14,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "super-mario-bros",
+            "donkey-kong",
+            "super-mario-64",
+            "space-invaders",
+            "final-fantasy-vii"
+          ],
+          "recallAt5": 0.5,
+          "mrr": 1,
+          "latencyMs": 25.321249999999992,
+          "serverTookMs": 22,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "super-mario-bros",
+            "donkey-kong",
+            "super-mario-64",
+            "space-invaders",
+            "final-fantasy-vii"
+          ],
+          "recallAt5": 0.5,
+          "mrr": 1,
+          "latencyMs": 32.993041999999974,
+          "serverTookMs": 29,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "query": "Which games did FromSoftware develop?",
+      "relevant": [
+        "bloodborne",
+        "dark-souls",
+        "elden-ring"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "bloodborne",
+            "the-legend-of-zelda-breath-of-the-wild",
+            "dark-souls",
+            "tetris",
+            "chrono-trigger"
+          ],
+          "recallAt5": 0.6666666666666666,
+          "mrr": 1,
+          "latencyMs": 18.41245799999996,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "bloodborne",
+            "the-legend-of-zelda-breath-of-the-wild",
+            "dark-souls",
+            "tetris",
+            "chrono-trigger"
+          ],
+          "recallAt5": 0.6666666666666666,
+          "mrr": 1,
+          "latencyMs": 21.98591600000003,
+          "serverTookMs": 18,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "bloodborne",
+            "the-legend-of-zelda-breath-of-the-wild",
+            "dark-souls",
+            "tetris",
+            "chrono-trigger"
+          ],
+          "recallAt5": 0.6666666666666666,
+          "mrr": 1,
+          "latencyMs": 26.151166000000046,
+          "serverTookMs": 23,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "query": "Which games did Valve develop?",
+      "relevant": [
+        "half-life",
+        "half-life-2",
+        "portal"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "half-life",
+            "half-life-2",
+            "portal",
+            "space-invaders",
+            "donkey-kong"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 17.01925,
+          "serverTookMs": 14,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "half-life",
+            "half-life-2",
+            "portal",
+            "space-invaders",
+            "donkey-kong"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 26.52270900000002,
+          "serverTookMs": 23,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "half-life",
+            "half-life-2",
+            "portal",
+            "space-invaders",
+            "donkey-kong"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 23.93950000000001,
+          "serverTookMs": 20,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "query": "Which BioWare games are role-playing games?",
+      "relevant": [
+        "mass-effect",
+        "mass-effect-2",
+        "star-wars-knights-of-the-old-republic"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "mass-effect",
+            "bioshock",
+            "tetris",
+            "deus-ex",
+            "stardew-valley"
+          ],
+          "recallAt5": 0.3333333333333333,
+          "mrr": 1,
+          "latencyMs": 25.526207999999997,
+          "serverTookMs": 23,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "mass-effect",
+            "bioshock",
+            "tetris",
+            "deus-ex",
+            "stardew-valley"
+          ],
+          "recallAt5": 0.3333333333333333,
+          "mrr": 1,
+          "latencyMs": 18.27533299999999,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "mass-effect",
+            "bioshock",
+            "tetris",
+            "deus-ex",
+            "stardew-valley"
+          ],
+          "recallAt5": 0.3333333333333333,
+          "mrr": 1,
+          "latencyMs": 16.182500000000005,
+          "serverTookMs": 13,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "query": "Which Square games were released on the SNES?",
+      "relevant": [
+        "chrono-trigger",
+        "final-fantasy-vi"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "chrono-trigger",
+            "street-fighter-ii",
+            "final-fantasy-vii",
+            "pong",
+            "pac-man"
+          ],
+          "recallAt5": 0.5,
+          "mrr": 1,
+          "latencyMs": 18.46041600000001,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "chrono-trigger",
+            "street-fighter-ii",
+            "final-fantasy-vii",
+            "pong",
+            "pac-man"
+          ],
+          "recallAt5": 0.5,
+          "mrr": 1,
+          "latencyMs": 18.876458000000014,
+          "serverTookMs": 16,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "chrono-trigger",
+            "street-fighter-ii",
+            "final-fantasy-vii",
+            "pong",
+            "pac-man"
+          ],
+          "recallAt5": 0.5,
+          "mrr": 1,
+          "latencyMs": 15.756500000000017,
+          "serverTookMs": 13,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "query": "Which Nintendo games were released on the NES?",
+      "relevant": [
+        "super-mario-bros",
+        "the-legend-of-zelda"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "donkey-kong",
+            "pokemon-red-blue-and-yellow",
+            "the-legend-of-zelda",
+            "final-fantasy-vii",
+            "super-mario-bros"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.3333333333333333,
+          "latencyMs": 18.573125000000005,
+          "serverTookMs": 16,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "donkey-kong",
+            "pokemon-red-blue-and-yellow",
+            "the-legend-of-zelda",
+            "final-fantasy-vii",
+            "super-mario-bros"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.3333333333333333,
+          "latencyMs": 18.65204200000005,
+          "serverTookMs": 16,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "donkey-kong",
+            "pokemon-red-blue-and-yellow",
+            "the-legend-of-zelda",
+            "final-fantasy-vii",
+            "super-mario-bros"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.3333333333333333,
+          "latencyMs": 19.166832999999997,
+          "serverTookMs": 16,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "query": "Which games were released in 1998?",
+      "relevant": [
+        "half-life",
+        "metal-gear-solid"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "deus-ex",
+            "pokemon-red-blue-and-yellow",
+            "tetris",
+            "disco-elysium",
+            "the-witcher-3-wild-hunt"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 21.093917000000033,
+          "serverTookMs": 18,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "deus-ex",
+            "pokemon-red-blue-and-yellow",
+            "tetris",
+            "disco-elysium",
+            "the-witcher-3-wild-hunt"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 18.434708,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "deus-ex",
+            "pokemon-red-blue-and-yellow",
+            "tetris",
+            "disco-elysium",
+            "the-witcher-3-wild-hunt"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 12.752583999999956,
+          "serverTookMs": 8,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "query": "Which games were released in 2007?",
+      "relevant": [
+        "bioshock",
+        "mass-effect",
+        "portal"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "bioshock",
+            "final-fantasy-vii",
+            "the-witcher-3-wild-hunt",
+            "deus-ex",
+            "chrono-trigger"
+          ],
+          "recallAt5": 0.3333333333333333,
+          "mrr": 1,
+          "latencyMs": 19.817083000000025,
+          "serverTookMs": 17,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "bioshock",
+            "final-fantasy-vii",
+            "the-witcher-3-wild-hunt",
+            "deus-ex",
+            "chrono-trigger"
+          ],
+          "recallAt5": 0.3333333333333333,
+          "mrr": 1,
+          "latencyMs": 18.23787500000003,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "bioshock",
+            "final-fantasy-vii",
+            "the-witcher-3-wild-hunt",
+            "deus-ex",
+            "chrono-trigger"
+          ],
+          "recallAt5": 0.3333333333333333,
+          "mrr": 1,
+          "latencyMs": 14.646332999999913,
+          "serverTookMs": 12,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "query": "Which games were released in 2011?",
+      "relevant": [
+        "dark-souls",
+        "minecraft"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "super-mario-bros",
+            "mass-effect-2",
+            "final-fantasy-vii",
+            "dark-souls",
+            "minecraft"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.25,
+          "latencyMs": 13.31395800000007,
+          "serverTookMs": 10,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "super-mario-bros",
+            "mass-effect-2",
+            "final-fantasy-vii",
+            "dark-souls",
+            "minecraft"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.25,
+          "latencyMs": 15.364458000000013,
+          "serverTookMs": 12,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "super-mario-bros",
+            "mass-effect-2",
+            "final-fantasy-vii",
+            "dark-souls",
+            "minecraft"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.25,
+          "latencyMs": 16.859959000000003,
+          "serverTookMs": 14,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "query": "Which games were released in 2015?",
+      "relevant": [
+        "bloodborne",
+        "the-witcher-3-wild-hunt"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "final-fantasy-vii",
+            "bloodborne",
+            "stardew-valley",
+            "the-witcher-3-wild-hunt",
+            "dark-souls"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.5,
+          "latencyMs": 12.00283300000001,
+          "serverTookMs": 9,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "final-fantasy-vii",
+            "bloodborne",
+            "stardew-valley",
+            "the-witcher-3-wild-hunt",
+            "dark-souls"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.5,
+          "latencyMs": 19.064250000000015,
+          "serverTookMs": 17,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "final-fantasy-vii",
+            "bloodborne",
+            "stardew-valley",
+            "the-witcher-3-wild-hunt",
+            "dark-souls"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.5,
+          "latencyMs": 15.126374999999939,
+          "serverTookMs": 11,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "query": "Which games were released in 2017?",
+      "relevant": [
+        "hollow-knight",
+        "the-legend-of-zelda-breath-of-the-wild"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "final-fantasy-vii",
+            "the-witcher-3-wild-hunt",
+            "stardew-valley",
+            "resident-evil-4",
+            "deus-ex"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 13.758916999999997,
+          "serverTookMs": 10,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "final-fantasy-vii",
+            "the-witcher-3-wild-hunt",
+            "stardew-valley",
+            "resident-evil-4",
+            "deus-ex"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 17.873542000000043,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "final-fantasy-vii",
+            "the-witcher-3-wild-hunt",
+            "stardew-valley",
+            "resident-evil-4",
+            "deus-ex"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 14.194124999999985,
+          "serverTookMs": 11,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "query": "Which games were released in 2020?",
+      "relevant": [
+        "animal-crossing-new-horizons",
+        "hades"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "the-witcher-3-wild-hunt",
+            "final-fantasy-vii",
+            "final-fantasy-vi",
+            "disco-elysium",
+            "deus-ex"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 13.414250000000038,
+          "serverTookMs": 11,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "the-witcher-3-wild-hunt",
+            "final-fantasy-vii",
+            "final-fantasy-vi",
+            "disco-elysium",
+            "deus-ex"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 12.937584000000015,
+          "serverTookMs": 10,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "the-witcher-3-wild-hunt",
+            "final-fantasy-vii",
+            "final-fantasy-vi",
+            "disco-elysium",
+            "deus-ex"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 14.218582999999967,
+          "serverTookMs": 12,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "query": "Which games are action RPGs?",
+      "relevant": [
+        "bloodborne",
+        "dark-souls",
+        "elden-ring"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "the-legend-of-zelda",
+            "deus-ex",
+            "stardew-valley",
+            "street-fighter-ii",
+            "resident-evil-4"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 13.551375000000007,
+          "serverTookMs": 10,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "the-legend-of-zelda",
+            "deus-ex",
+            "stardew-valley",
+            "street-fighter-ii",
+            "resident-evil-4"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 14.975209000000063,
+          "serverTookMs": 12,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "the-legend-of-zelda",
+            "deus-ex",
+            "stardew-valley",
+            "street-fighter-ii",
+            "resident-evil-4"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 15.601999999999975,
+          "serverTookMs": 13,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "query": "Which games are puzzle games?",
+      "relevant": [
+        "portal",
+        "tetris"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "stardew-valley",
+            "tetris",
+            "myst",
+            "portal",
+            "hollow-knight"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.5,
+          "latencyMs": 11.87783300000001,
+          "serverTookMs": 9,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "stardew-valley",
+            "tetris",
+            "myst",
+            "portal",
+            "hollow-knight"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.5,
+          "latencyMs": 16.304624999999987,
+          "serverTookMs": 14,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "stardew-valley",
+            "tetris",
+            "myst",
+            "portal",
+            "hollow-knight"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.5,
+          "latencyMs": 12.738375000000019,
+          "serverTookMs": 9,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "query": "Which games are platformers?",
+      "relevant": [
+        "celeste",
+        "donkey-kong",
+        "sonic-the-hedgehog",
+        "super-mario-64",
+        "super-mario-bros"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "pong",
+            "stardew-valley",
+            "half-life",
+            "space-invaders",
+            "portal"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 13.85529100000008,
+          "serverTookMs": 11,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "pong",
+            "stardew-valley",
+            "half-life",
+            "space-invaders",
+            "portal"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 15.288041000000021,
+          "serverTookMs": 11,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "pong",
+            "stardew-valley",
+            "half-life",
+            "space-invaders",
+            "portal"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 16.420916000000034,
+          "serverTookMs": 14,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "query": "Which games are survival horror games?",
+      "relevant": [
+        "resident-evil-4",
+        "silent-hill"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "silent-hill",
+            "doom",
+            "resident-evil-4",
+            "street-fighter-ii",
+            "deus-ex"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 17.77595800000006,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "silent-hill",
+            "doom",
+            "resident-evil-4",
+            "street-fighter-ii",
+            "deus-ex"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 15.353458000000046,
+          "serverTookMs": 13,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "silent-hill",
+            "doom",
+            "resident-evil-4",
+            "street-fighter-ii",
+            "deus-ex"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 11.776082999999971,
+          "serverTookMs": 9,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "query": "Which games are adventure games?",
+      "relevant": [
+        "journey",
+        "myst"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "stardew-valley",
+            "the-legend-of-zelda",
+            "super-mario-bros",
+            "mass-effect-2",
+            "the-legend-of-zelda-breath-of-the-wild"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 15.102624999999989,
+          "serverTookMs": 12,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "stardew-valley",
+            "the-legend-of-zelda",
+            "super-mario-bros",
+            "mass-effect-2",
+            "the-legend-of-zelda-breath-of-the-wild"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 18.482083999999986,
+          "serverTookMs": 16,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "stardew-valley",
+            "the-legend-of-zelda",
+            "super-mario-bros",
+            "mass-effect-2",
+            "the-legend-of-zelda-breath-of-the-wild"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 12.901749999999993,
+          "serverTookMs": 11,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "query": "Which game follows a detective with amnesia?",
+      "relevant": [
+        "disco-elysium"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "grand-theft-auto-iii",
+            "disco-elysium",
+            "shadow-of-the-colossus",
+            "myst",
+            "deus-ex"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.5,
+          "latencyMs": 11.962417000000187,
+          "serverTookMs": 9,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "grand-theft-auto-iii",
+            "disco-elysium",
+            "shadow-of-the-colossus",
+            "myst",
+            "deus-ex"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.5,
+          "latencyMs": 17.404749999999922,
+          "serverTookMs": 14,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "grand-theft-auto-iii",
+            "disco-elysium",
+            "shadow-of-the-colossus",
+            "myst",
+            "deus-ex"
+          ],
+          "recallAt5": 1,
+          "mrr": 0.5,
+          "latencyMs": 14.371416999999838,
+          "serverTookMs": 11,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "query": "Which game features the underwater city of Rapture?",
+      "relevant": [
+        "bioshock"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "bioshock",
+            "super-mario-bros",
+            "doom",
+            "chrono-trigger",
+            "disco-elysium"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 17.368667000000187,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "bioshock",
+            "super-mario-bros",
+            "doom",
+            "chrono-trigger",
+            "disco-elysium"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 10.58416699999998,
+          "serverTookMs": 8,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "bioshock",
+            "super-mario-bros",
+            "doom",
+            "chrono-trigger",
+            "disco-elysium"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 21.12154200000009,
+          "serverTookMs": 17,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "query": "Which game stars Chell and GLaDOS?",
+      "relevant": [
+        "portal"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "portal",
+            "stardew-valley",
+            "chrono-trigger",
+            "super-mario-bros",
+            "metroid-prime"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 11.437625000000025,
+          "serverTookMs": 9,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "portal",
+            "stardew-valley",
+            "chrono-trigger",
+            "super-mario-bros",
+            "metroid-prime"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 9.88520799999992,
+          "serverTookMs": 7,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "portal",
+            "stardew-valley",
+            "chrono-trigger",
+            "super-mario-bros",
+            "metroid-prime"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 15.066332999999986,
+          "serverTookMs": 12,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q21",
+      "query": "Which game follows Geralt of Rivia?",
+      "relevant": [
+        "the-witcher-3-wild-hunt"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "the-witcher-3-wild-hunt",
+            "myst",
+            "hades",
+            "pokemon-red-blue-and-yellow",
+            "bloodborne"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 16.230749999999944,
+          "serverTookMs": 13,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "the-witcher-3-wild-hunt",
+            "myst",
+            "hades",
+            "pokemon-red-blue-and-yellow",
+            "bloodborne"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 12.0698339999999,
+          "serverTookMs": 8,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "the-witcher-3-wild-hunt",
+            "myst",
+            "hades",
+            "pokemon-red-blue-and-yellow",
+            "bloodborne"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 16.219749999999976,
+          "serverTookMs": 13,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q22",
+      "query": "Which game features Zagreus escaping the underworld?",
+      "relevant": [
+        "hades"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "hades",
+            "the-legend-of-zelda",
+            "disco-elysium",
+            "hollow-knight",
+            "dark-souls"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 16.403833000000077,
+          "serverTookMs": 13,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "hades",
+            "the-legend-of-zelda",
+            "disco-elysium",
+            "hollow-knight",
+            "dark-souls"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 24.911584000000175,
+          "serverTookMs": 22,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "hades",
+            "the-legend-of-zelda",
+            "disco-elysium",
+            "hollow-knight",
+            "dark-souls"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 15.750375000000076,
+          "serverTookMs": 14,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q23",
+      "query": "Which game is set in Hallownest?",
+      "relevant": [
+        "hollow-knight"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "hollow-knight",
+            "stardew-valley",
+            "doom",
+            "pong",
+            "chrono-trigger"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 19.888625000000047,
+          "serverTookMs": 18,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "hollow-knight",
+            "stardew-valley",
+            "doom",
+            "pong",
+            "chrono-trigger"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 15.562417000000096,
+          "serverTookMs": 13,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "hollow-knight",
+            "stardew-valley",
+            "doom",
+            "pong",
+            "chrono-trigger"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 15.212375000000065,
+          "serverTookMs": 13,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "query": "Which game lets players mine and craft with blocks?",
+      "relevant": [
+        "minecraft"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "minecraft",
+            "stardew-valley",
+            "the-legend-of-zelda-breath-of-the-wild",
+            "animal-crossing-new-horizons"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 24.463874999999916,
+          "serverTookMs": 22,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "minecraft",
+            "stardew-valley",
+            "the-legend-of-zelda-breath-of-the-wild",
+            "animal-crossing-new-horizons"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 16.30008299999986,
+          "serverTookMs": 14,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "minecraft",
+            "stardew-valley",
+            "the-legend-of-zelda-breath-of-the-wild",
+            "animal-crossing-new-horizons"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 20.515750000000025,
+          "serverTookMs": 17,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q25",
+      "query": "Which game is set on a deserted island with Tom Nook?",
+      "relevant": [
+        "animal-crossing-new-horizons"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "animal-crossing-new-horizons",
+            "myst",
+            "silent-hill",
+            "space-invaders",
+            "shadow-of-the-colossus"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 22.738875000000007,
+          "serverTookMs": 20,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "animal-crossing-new-horizons",
+            "myst",
+            "silent-hill",
+            "space-invaders",
+            "shadow-of-the-colossus"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 9.309582999999975,
+          "serverTookMs": 7,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "animal-crossing-new-horizons",
+            "myst",
+            "silent-hill",
+            "space-invaders",
+            "shadow-of-the-colossus"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 22.99808299999995,
+          "serverTookMs": 19,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q26",
+      "query": "Which game is about a young man climbing giant colossi to revive a girl?",
+      "relevant": [
+        "shadow-of-the-colossus"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "shadow-of-the-colossus",
+            "the-legend-of-zelda-breath-of-the-wild",
+            "donkey-kong",
+            "metroid-prime",
+            "celeste"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 18.419083999999884,
+          "serverTookMs": 16,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "shadow-of-the-colossus",
+            "the-legend-of-zelda-breath-of-the-wild",
+            "donkey-kong",
+            "metroid-prime",
+            "celeste"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 17.29995800000006,
+          "serverTookMs": 14,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "shadow-of-the-colossus",
+            "the-legend-of-zelda-breath-of-the-wild",
+            "donkey-kong",
+            "metroid-prime",
+            "celeste"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 29.249791999999843,
+          "serverTookMs": 26,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q27",
+      "query": "Which game features Joel and Ellie?",
+      "relevant": [
+        "the-last-of-us"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "the-last-of-us",
+            "celeste",
+            "stardew-valley",
+            "disco-elysium",
+            "elden-ring"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 18.3219160000001,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "the-last-of-us",
+            "celeste",
+            "stardew-valley",
+            "disco-elysium",
+            "elden-ring"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 8.495541000000003,
+          "serverTookMs": 6,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "the-last-of-us",
+            "celeste",
+            "stardew-valley",
+            "disco-elysium",
+            "elden-ring"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 15.396792000000005,
+          "serverTookMs": 12,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q28",
+      "query": "Which game is about a space marine fighting demons?",
+      "relevant": [
+        "doom"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "doom",
+            "space-invaders",
+            "metal-gear-solid",
+            "mass-effect-2",
+            "halo-combat-evolved"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 21.192624999999907,
+          "serverTookMs": 19,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "doom",
+            "space-invaders",
+            "metal-gear-solid",
+            "mass-effect-2",
+            "halo-combat-evolved"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 17.570375000000013,
+          "serverTookMs": 15,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "doom",
+            "space-invaders",
+            "metal-gear-solid",
+            "mass-effect-2",
+            "halo-combat-evolved"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 16.88829099999998,
+          "serverTookMs": 15,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q29",
+      "query": "Which game is about a bounty hunter exploring an alien planet?",
+      "relevant": [
+        "metroid-prime"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "space-invaders",
+            "mass-effect",
+            "the-witcher-3-wild-hunt",
+            "stardew-valley",
+            "the-legend-of-zelda-breath-of-the-wild"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 14.641540999999961,
+          "serverTookMs": 12,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "space-invaders",
+            "mass-effect",
+            "the-witcher-3-wild-hunt",
+            "stardew-valley",
+            "the-legend-of-zelda-breath-of-the-wild"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 16.56549999999993,
+          "serverTookMs": 13,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "space-invaders",
+            "mass-effect",
+            "the-witcher-3-wild-hunt",
+            "stardew-valley",
+            "the-legend-of-zelda-breath-of-the-wild"
+          ],
+          "recallAt5": 0,
+          "mrr": 0,
+          "latencyMs": 18.700667000000067,
+          "serverTookMs": 16,
+          "topKFill": true
+        }
+      }
+    },
+    {
+      "id": "q30",
+      "query": "Which game is a farming simulation?",
+      "relevant": [
+        "stardew-valley"
+      ],
+      "stores": {
+        "postgres": {
+          "retrieved": [
+            "stardew-valley",
+            "minecraft",
+            "the-witcher-3-wild-hunt",
+            "final-fantasy-vii",
+            "animal-crossing-new-horizons"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 18.11258399999997,
+          "serverTookMs": 16,
+          "topKFill": true
+        },
+        "mongo": {
+          "retrieved": [
+            "stardew-valley",
+            "minecraft",
+            "the-witcher-3-wild-hunt",
+            "final-fantasy-vii",
+            "animal-crossing-new-horizons"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 17.095833000000084,
+          "serverTookMs": 14,
+          "topKFill": true
+        },
+        "qdrant": {
+          "retrieved": [
+            "stardew-valley",
+            "minecraft",
+            "the-witcher-3-wild-hunt",
+            "final-fantasy-vii",
+            "animal-crossing-new-horizons"
+          ],
+          "recallAt5": 1,
+          "mrr": 1,
+          "latencyMs": 14.26883399999997,
+          "serverTookMs": 11,
+          "topKFill": true
+        }
+      }
+    }
+  ]
+}
