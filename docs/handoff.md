@@ -6,15 +6,17 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 
 | Item | State |
 | --- | --- |
-| Baseline | `main` at `43c1f9b` (2026-12-06), after PRs #17–#19 |
-| Status | v1 complete |
-| CI | Green on `main` (`checks`, `contract`, `image`, and Pages deploy); branch protection requires the three PR jobs |
+| Baseline | `main` at the #33 merge (`89f91da`, 2026-12-07), plus this docs refresh |
+| Status | v1 complete; retrieval evidence published |
+| CI | Green on `main` after #33 (`checks`, `contract`, `image`, and Pages deploy); branch protection requires the three PR jobs |
 | Runtime | Node 26 (`.nvmrc`), pnpm 12.25.1 |
 | Corpus | 48 articles, 2,258 chunks, 384 dimensions |
-| Tests | 60 default (49 API unit/HTTP + 11 showcase), 40 contract |
-| Coverage | 89% lines on the unit-testable surface (ADR 0027) |
-| Images | `api` 1.46 GB, `mongo` 1.26 GB, `showcase` 103 MB |
-| Stores | PostgreSQL 18 + pgvector, Atlas Local 8.0 derivative, Qdrant 1.20.3 |
+| Model | `Xenova/all-MiniLM-L6-v2` at revision `751bff3`, `fp32`, CPU |
+| Tests | 66 default (54 API unit/HTTP + 12 showcase), 41 contract |
+| Coverage | 91.7% lines on the unit-testable surface (ADR 0027) |
+| Images | `api` 1.64 GB, `mongo` 1.26 GB, `showcase` 103 MB |
+| Stores | PostgreSQL 18 + pgvector 0.8.7, Atlas Local 8.0 derivative, Qdrant 1.20.3 |
+| Evaluation | 30 questions, 67.8% Recall@5 / 0.669 MRR on all three; p50 15.8–17.4 ms; [evaluation](./evaluation.md) |
 
 ## What is done
 
@@ -36,6 +38,12 @@ Current state, known limits, risks, and the next sensible steps for `rag-three-w
 - [x] API readiness healthchecks; the showcase starts after all three APIs (ADR 0031)
 - [x] Branch protection on `main`: `checks`, `contract`, and `image` required; no force pushes or deletions
 - [x] Repository rename to `rag-three-ways` and default branch `main`
+- [x] Recorded showcase sample generated from a live 3/3 run and checked against the corpus (#28)
+- [x] PostgreSQL filtered HNSW: strict-order iterative scans, pgvector 0.8.7 pin, forced-index regression (#29, ADR 0032)
+- [x] Pinned ONNX model revision, dtype, and device in the runtime and the Docker prefetch (#30, ADR 0033)
+- [x] 30-question retrieval evaluation with Recall@5, MRR, p50/p95, seed time, and topK fill (#31)
+- [x] One-store dev scripts serve the port the showcase calls (#32)
+- [x] README rewritten retrieval-first with the query flow, metrics, limitations, Nice to have, and a glossary (#33)
 
 ## Verify in 10 minutes
 
@@ -56,10 +64,12 @@ pnpm test:int
 pnpm stores:down
 ```
 
-For the full showcase:
+For the evaluation and the full showcase:
 
 ```bash
 pnpm stack:up       # seven services, then open http://localhost:8080
+pnpm eval:report && git diff --exit-code   # committed evidence regenerates cleanly
+pnpm eval                                  # optional: fresh numbers on this machine
 pnpm stack:down
 ```
 
@@ -68,13 +78,15 @@ last. The smallest readiness check is
 `docker compose up -d --build --wait postgres api-postgres`.
 
 `pnpm test:int` empties and re-seeds the stores it points at. Never run it against data you want
-to keep. The fixture embedder keeps the suite offline and deterministic.
+to keep. The fixture embedder keeps the suite offline and deterministic. If `test:int` ran since
+the last full seed, run `pnpm eval:seed --yes` before `pnpm eval`.
 
 ## How to use it
 
 - Run it: [README](../README.md).
 - Explore the HTTP contract: Swagger UI at `http://localhost:3001/docs`, or the committed
   [`openapi.yaml`](./openapi.yaml).
+- See the measured retrieval quality: [evaluation](./evaluation.md).
 - Understand the shape: [architecture](./architecture.md).
 - Look up a term: [glossary](./glossary.md).
 
@@ -94,6 +106,7 @@ curl -s localhost:3001/api/v1/search \
 | HTTP routes, schemas, errors | `apps/api/src/http/` |
 | A store adapter | `apps/api/src/stores/`, `apps/api/test/contract/` |
 | Seed and corpus loading | `apps/api/src/seed.ts`, `apps/api/src/corpus.ts`, `corpus/` |
+| Retrieval evaluation | `apps/api/eval/`, `apps/api/scripts/eval*.ts`, `docs/evaluation.md` |
 | Docker and compose | `Dockerfile`, `compose.yaml`, `docker/mongo/` |
 | Showcase | `apps/showcase/src/` |
 | CI | `.github/workflows/ci.yml`, ADR 0026 |
@@ -121,6 +134,8 @@ Read these first:
 13. [0029](../memory/adrs/0029-static-showcase-on-github-pages.md) — Pages preview, local live mode.
 14. [0030](../memory/adrs/0030-dependabot-for-dependencies.md) — weekly dependency updates.
 15. [0031](../memory/adrs/0031-api-readiness-healthchecks.md) — ordered startup with healthchecks.
+16. [0032](../memory/adrs/0032-postgres-filtered-hnsw.md) — filtered HNSW needs strict-order iterative scans.
+17. [0033](../memory/adrs/0033-reproducible-retrieval-evidence.md) — pin the model, publish the measurement.
 
 ADR 0003 is superseded by 0019; ADR 0007 is superseded by 0018. The index has the full status.
 
@@ -139,7 +154,11 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 **Retrieval**
 
 - Dense vectors only. No BM25, hybrid search, RRF, or reranker.
-- No evaluation harness, so relevance claims are architectural, not measured with recall@k or MRR.
+- The evaluation is 30 author-written questions, one run on one machine. It is indicative, not
+  statistically significant. Content questions rank well; metadata aggregation needs the
+  explicit `filters` object because the API does not infer filters from the question.
+- At 2,258 chunks, PostgreSQL and Qdrant use exact scans. ANN recall and latency at a larger
+  corpus are not measured.
 - Scores are store-native and not comparable across stores. Only `rank` is.
 - No query-embedding cache; every search runs the model.
 - The cold seed embeds 2,258 chunks in batches of 16. It is CPU-bound, so the first seed takes
@@ -155,6 +174,8 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
   boot; a store that fails later shows up on the next search.
 - The Pages build is sample-only: HTTPS cannot call the local HTTP APIs. Live retrieval requires
   the local stack (ADR 0029).
+- The evaluation is manual and not in CI. It needs the pinned model, three seeded APIs, and the
+  Docker stack; `eval:report` itself is deterministic and can run anywhere.
 
 **Security**
 
@@ -169,12 +190,14 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 | `docker compose down -v` removes volumes | All three stores lose their seeded data | Expected; re-seed on the next boot. Do not run it on an environment you want to keep |
 | MongoDB hostname and volume coupling | The Atlas runner names the replica set after the hostname; an old volume can fail to start | Keep `hostname: mongo` and the `mongoconfig` volume; use `down -v` when switching images (ADR 0025) |
 | MongoDB derivative drifts from upstream | The compact image copies paths from `mongodb/mongodb-atlas-local:8.0`; a new upstream tag can break the build or `$vectorSearch` | CI builds and contract-tests the derivative; pin a digest or rebuild deliberately on upgrade |
-| ONNX model download | The first local run needs network; the model revision is not pinned | The Docker image bakes the model; keep `.cache/models`; pre-fetch with `pnpm --filter @rag/api fetch-model` |
-| Pinned runtimes and images | Node 26, pnpm 12.25.1, and the store tags are exact; older environments fail | `.nvmrc`, `packageManager`, and compose tags are the contract. Upgrade deliberately |
-| Port collisions | 3001–3003, 5432, 27017, 6333–6334, 8080, and 5173 are fixed defaults | Change `PORT` and compose mappings; the showcase expects the API ports |
-| CI cost and time | The contract job pulls a 669 MB source image and starts three stores; no layer cache | Acceptable for now; add `type=gha` cache if it becomes noisy (ADR 0026) |
+| ONNX model changes | A different model or revision changes every vector and score | The revision is pinned in the runtime and the Docker prefetch (ADR 0033). Changing it requires a full reseed and a new evaluation |
+| Pinned runtimes and images | Node 26, pnpm 12.25.1, pgvector 0.8.7-pg18, Qdrant 1.20.3, and Atlas Local 8.0 are exact; older environments fail | `.nvmrc`, `packageManager`, and compose tags are the contract. Upgrade deliberately |
+| Port collisions | 3001–3003, 5432, 27017, 6333–6334, 8080, and 5173 are fixed defaults | Change `PORT` and compose mappings; `dev:mongo` and `dev:qdrant` pin 3002/3003 because the showcase calls those ports |
+| CI cost and time | The contract job pulls a large source image and starts three stores; no layer cache | Acceptable for now; add `type=gha` cache if it becomes noisy (ADR 0026) |
 | Branch protection scope | `main` requires the three CI jobs, but admins can bypass and the branch need not be up to date | Deliberate for a solo maintainer; turn on `enforce_admins` and strict checks when a second maintainer joins |
-| Recorded sample goes stale | The hosted preview reads the committed `RECORDED` data | Refresh it when the corpus or sample query changes |
+| Recorded sample goes stale | The hosted preview reads the committed `RECORDED` data | `pnpm record:sample` regenerates it from a live 3/3 run and refuses corpus ids that do not exist |
+| Evaluation drift | Latency and rankings depend on the machine, the model revision, and the corpus | `results.json` records the host, model, corpus, commit, and raw per-question output; compare ranks and document ids, not scores |
+| Dependabot majors | TypeScript 7 and Vite 8 are open major bumps and can change the toolchain | Review majors separately from weekly patch/minor updates; keep CI green before merging |
 | Public exposure | Wildcard CORS, no auth, CPU-bound embedding | Keep it local; put auth, limits, and an origin allowlist in front before exposing it |
 | Corpus licensing | Article text is CC BY-SA 4.0; code is MIT | Keep `corpus/LICENSE` and `SOURCES.md` with any redistribution; share-alike applies to the text |
 
@@ -183,9 +206,10 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
 ### P1 — repository hygiene
 
 - Review the Dependabot queue after each weekly run; merge dev dependency and action bumps once
-  CI passes, and give store image majors a deliberate read (ADR 0030).
-- Add a reset/reseed command or document the exact store-specific reset procedure.
+  CI passes, and give store image and toolchain majors a deliberate read (ADR 0030). TypeScript 7
+  and Vite 8 are the current major bumps.
 - Add request logging with request IDs and a `/metrics` endpoint.
+- Add the evaluation to CI on a runner with a persistent model cache and a seeded stack.
 
 ### P2 — demo polish
 
@@ -195,15 +219,15 @@ These are deliberate v1 choices, not bugs. See ADR 0012.
   `prefers-reduced-motion`.
 - Before recording: 3/3 APIs live, responsive at mobile and desktop widths, no layout shift,
   correct badges, and a visible fallback when an API is down.
-- Benchmark seed time and p50/p95 search latency per store on the same corpus.
 - Add a query-embedding cache if repeated queries become common.
+- Expand the golden set and run it on a second machine; publish confidence intervals rather than
+  a single run.
 
 ### P3 — v1.1 retrieval depth
 
 From ADR 0012:
 
 - Hybrid search (BM25 plus vectors, RRF).
-- Evaluation harness with recall@k and MRR.
 - Reranker.
 - Optional hosted LLM generator.
 - 2D projection of the embedding space.
@@ -251,18 +275,20 @@ fine.
 
 1. Run the verification commands above and confirm the CI baseline.
 2. Read the decisions in the reading order above.
-3. Pick one P1 item. Request logging and the reset command are the highest-value next steps; the
-   dependency queue is already automated.
+3. Pick one P1 item. Request logging and the metrics endpoint are the highest-value next steps;
+   the dependency queue is automated, and the toolchain majors need a deliberate pass.
 4. If you change architecture, stack, dependencies, or approach, add a new ADR in the same pull
    request. Existing ADRs are immutable.
-5. If you change the corpus, regenerate `SOURCES.md` and reset the stores before testing.
+5. If you change the corpus or the model, regenerate `SOURCES.md`, re-seed every store, run
+   `pnpm record:sample`, and regenerate the evaluation.
 
 ## Docs map
 
 | Document | What it answers |
 | --- | --- |
-| [README](../README.md) | How to run it |
+| [README](../README.md) | How to run it, and what each piece implies |
 | [Architecture](./architecture.md) | How the API, pipeline, and showcase fit together |
+| [Evaluation](./evaluation.md) | Retrieval metrics, method, and per-question results |
 | [Glossary](./glossary.md) | What the jargon means |
 | [OpenAPI](./openapi.yaml) | The HTTP contract |
 | [ADRs](../memory/adrs/README.md) | Why each decision was made |
