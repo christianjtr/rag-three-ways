@@ -36,7 +36,7 @@ durable decisions that outlive the chat.
 | [0019](./0019-corpus-snapshot-metadata.md) | Corpus snapshot: curated metadata and full sections | Accepted |
 | [0020](./0020-memory-store-for-development.md) | In-memory store for tests and Docker-free development | Accepted |
 | [0021](./0021-cors-for-showcase.md) | Permissive CORS for the local showcase | Accepted |
-| [0022](./0022-postgres-schema-and-hnsw.md) | PostgreSQL: one table, denormalized metadata, HNSW | Accepted |
+| [0022](./0022-postgres-schema-and-hnsw.md) | PostgreSQL: one table, denormalized metadata, HNSW | Accepted (filtered-scan consequence superseded by 0032) |
 | [0023](./0023-qdrant-point-model.md) | Qdrant: one point per chunk, UUID v5 ids, payload indexes | Accepted |
 | [0024](./0024-mongodb-atlas-vector-search.md) | MongoDB: Atlas Vector Search over one document per chunk | Accepted |
 | [0025](./0025-mongodb-image-weight.md) | MongoDB image: a compact derivative of Atlas Local | Accepted |
@@ -46,4 +46,5 @@ durable decisions that outlive the chat.
 | [0029](./0029-static-showcase-on-github-pages.md) | Static showcase on GitHub Pages, live comparison locally | Accepted |
 | [0030](./0030-dependabot-for-dependencies.md) | Dependabot keeps npm, Docker, and Actions current | Accepted |
 | [0031](./0031-api-readiness-healthchecks.md) | API readiness healthchecks order the compose stack | Accepted |
+| [0032](./0032-postgres-filtered-hnsw.md) | PostgreSQL filtered search uses strict-order iterative HNSW scans | Accepted |
 | [0033](./0033-reproducible-retrieval-evidence.md) | Reproducible retrieval evidence: pinned model, golden set, generated sample | Accepted |
