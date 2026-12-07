@@ -13,6 +13,11 @@ import type {
 
 const DEFAULT_DATABASE_URL = 'postgres://rag:rag@localhost:5432/rag';
 
+// pgvector applies filters after the HNSW scan, so a selective filter can return
+// fewer rows than topK. Strict-order iterative scans keep scanning and preserve
+// exact distance order (ADR 0032).
+const POOL_OPTIONS = '-c hnsw.iterative_scan=strict_order';
+
 // One table, metadata denormalized onto every chunk, 384 dimensions to match the embedder.
 const SCHEMA = `
 CREATE EXTENSION IF NOT EXISTS vector;
@@ -101,7 +106,7 @@ export class PostgresStore implements Store {
   readonly #pool: Pool;
 
   constructor(connectionString: string = DEFAULT_DATABASE_URL) {
-    this.#pool = new Pool({ connectionString, max: 4 });
+    this.#pool = new Pool({ connectionString, max: 4, options: POOL_OPTIONS });
   }
 
   async init(): Promise<void> {
@@ -204,11 +209,10 @@ export class PostgresStore implements Store {
       values,
     );
 
-    return rows.map((row, index) => ({
-      rank: index + 1,
-      score: Number(row.score),
-      chunk: toChunk(row),
-    }));
+    return rows
+      .map((row) => ({ score: Number(row.score), chunk: toChunk(row) }))
+      .sort((a, b) => b.score - a.score)
+      .map((hit, index) => ({ rank: index + 1, ...hit }));
   }
 
   async getDocument(id: string): Promise<Document | null> {

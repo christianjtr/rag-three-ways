@@ -92,6 +92,30 @@ test('every store has a recorded fallback', () => {
   }
 });
 
+test('recorded fallback points at real corpus documents', async () => {
+  const lines = (await readFile(new URL('../../../corpus/games.jsonl', import.meta.url), 'utf8'))
+    .trim()
+    .split('\n');
+  const corpus = new Map(
+    lines.map((line) => {
+      const document = JSON.parse(line) as { id: string; url: string };
+      return [document.id, document.url];
+    }),
+  );
+
+  for (const entry of STORES) {
+    const rows = RECORDED[entry.key];
+    assert.equal(rows.length, 3, `${entry.key} records three hits`);
+    rows.forEach((row, index) => {
+      assert.equal(row.rank, index + 1);
+      assert.equal(row.url, corpus.get(row.documentId), `${row.documentId} is in the corpus`);
+      assert.ok(row.title.length > 0 && row.section.length > 0);
+      const previous = rows[index - 1];
+      if (previous) assert.ok(previous.score >= row.score, 'scores descend');
+    });
+  }
+});
+
 test('enables live calls only on an http localhost page', () => {
   assert.equal(canUseLiveApis({ protocol: 'http:', hostname: 'localhost' }), true);
   assert.equal(canUseLiveApis({ protocol: 'http:', hostname: '127.0.0.1' }), true);
