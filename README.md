@@ -68,6 +68,8 @@ What each piece implies:
 | API | `POST /api/v1/search`, `POST /api/v1/answer`, document and chunk endpoints | One client works against all three. `rank` is comparable across stores; `score` is not. |
 | Evaluation | 30 labeled questions, same requests to every store | Ties are expected when the engines see the same vectors. The evaluation publishes that instead of inventing a winner. |
 
+![The live showcase on localhost:8080: all three cards measured, with the recorded metrics below](docs/assets/showcase-live.png)
+
 ## How a query flows
 
 1. **The client asks.** `POST /api/v1/search` with a question, an optional `topK` (default 5,
@@ -129,8 +131,6 @@ The stores tie because they receive identical vectors and, at 2,258 chunks, Post
 scan exactly. MongoDB uses its vector index and could diverge at a larger scale. A tie is the
 finding, not a bug. Scores are native to each engine, so compare ranks and document ids, never
 raw scores.
-
-![The live showcase on localhost:8080: all three cards measured, with the recorded metrics below](docs/assets/showcase-live.png)
 
 *Live 3/3 mode after `pnpm stack:up`: every card answered from its own store, and the measured
 table closes the chapter.*
@@ -271,8 +271,6 @@ The Pages workflow publishes the same page at
 sample-only mode. Pages is HTTPS and cannot call the local HTTP APIs, so the hosted copy hides
 the query form and shows the recorded results. Run `pnpm stack:up` and open
 `http://localhost:8080` for the live 3/3 comparison (ADR 0029).
-
-![The hosted showcase on GitHub Pages: hidden query form, recorded sample cards, and the published metrics](docs/assets/showcase-pages.png)
 
 *The hosted build at [christianjtr.github.io/rag-three-ways](https://christianjtr.github.io/rag-three-ways/):
 the query form is gone, every card says `Sample`, and the page states that the results are
