@@ -42,9 +42,12 @@ durable decisions that outlive the chat.
 | [0025](./0025-mongodb-image-weight.md) | MongoDB image: a compact derivative of Atlas Local | Accepted |
 | [0026](./0026-ci-three-store-contract.md) | CI validates the contract against the three stores | Accepted |
 | [0027](./0027-coverage-scope.md) | Coverage measures the unit-testable surface | Accepted |
-| [0028](./0028-showcase-illustrated-tour.md) | Illustrated showcase with arcade accents | Accepted |
+| [0028](./0028-showcase-illustrated-tour.md) | Illustrated showcase with arcade accents | Accepted (visual direction superseded by 0034) |
 | [0029](./0029-static-showcase-on-github-pages.md) | Static showcase on GitHub Pages, live comparison locally | Accepted |
 | [0030](./0030-dependabot-for-dependencies.md) | Dependabot keeps npm, Docker, and Actions current | Accepted |
 | [0031](./0031-api-readiness-healthchecks.md) | API readiness healthchecks order the compose stack | Accepted |
 | [0032](./0032-postgres-filtered-hnsw.md) | PostgreSQL filtered search uses strict-order iterative HNSW scans | Accepted |
 | [0033](./0033-reproducible-retrieval-evidence.md) | Reproducible retrieval evidence: pinned model, golden set, generated sample | Accepted |
+| [0034](./0034-game-archive-search-lab-showcase.md) | Give the showcase a game archive and search lab identity | Accepted |
+| [0035](./0035-archive-showcase-color-palette.md) | Use a charcoal, paper, and vermilion showcase palette | Accepted (palette superseded by 0036) |
+| [0036](./0036-pixel-archive-showcase-palette.md) | Use a warm, ink, lime, and hot-pink pixel palette | Accepted |

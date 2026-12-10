@@ -5,21 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Search first, answer second: the same RAG pipeline on PostgreSQL + pgvector, MongoDB Atlas Local, and Qdrant, explained with pictures."
+      content="A 48-article video game archive used to compare the same retrieval question across PostgreSQL, MongoDB, and Qdrant."
     />
-    <meta name="theme-color" content="#f4ebe0" />
-    <meta property="og:title" content="RAG: Three Ways · an illustrated tour" />
+    <meta name="theme-color" content="#fffdf5" />
+    <meta property="og:title" content="RAG: Three Ways · game archive / search lab" />
     <meta
       property="og:description"
-      content="One RAG pipeline, three vector stores, and the same question. An illustrated tour with a live side-by-side comparison."
+      content="One game archive, one question, three retrieval engines. An editorial field guide to PostgreSQL, MongoDB, and Qdrant."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://christianjtr.github.io/rag-three-ways/" />
-    <title>RAG: Three Ways · an illustrated tour</title>
+    <title>RAG: Three Ways · game archive / search lab</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4ebe0'/%3E%3Cpath d='M7 10h18M7 17h18M7 24h18' stroke='%231d1b18' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='10' r='2.2' fill='%233567e8'/%3E%3Ccircle cx='10' cy='17' r='2.2' fill='%230f8a5f'/%3E%3Ccircle cx='10' cy='24' r='2.2' fill='%23d43a72'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23111111'/%3E%3Cpath d='M7 8h18v5H7zM7 15h18v5H7zM7 22h18v5H7z' fill='%23fffdf5'/%3E%3Ccircle cx='10' cy='10.5' r='1.5' fill='%233567e8'/%3E%3Ccircle cx='10' cy='17.5' r='1.5' fill='%23ff3f88'/%3E%3Ccircle cx='10' cy='24.5' r='1.5' fill='%23cfff3f'/%3E%3C/svg%3E"
     />
     <script>
       document.documentElement.classList.add('js');
@@ -32,13 +32,14 @@
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="#top" aria-label="RAG: Three Ways, back to top">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <circle cx="6" cy="6" r="2" fill="#3567e8" />
-            <circle cx="6" cy="12" r="2" fill="#0f8a5f" />
-            <circle cx="6" cy="18" r="2" fill="#d43a72" />
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M5 5h22v6H5zM5 13h22v6H5zM5 21h22v6H5z" fill="currentColor" />
+            <path d="M8 8h5M8 16h5M8 24h5" stroke="#111111" stroke-width="1.5" />
+            <circle cx="23" cy="8" r="1.5" fill="#3567e8" />
+            <circle cx="23" cy="16" r="1.5" fill="#ff3f88" />
+            <circle cx="23" cy="24" r="1.5" fill="#cfff3f" />
           </svg>
-          <span>rag<span class="brand-sep">:</span>three<span class="brand-sep">:</span>ways</span>
+          <span>rag<span class="brand-sep">:</span>three<span class="brand-sep">:</span>ways <small>ARCHIVE / LAB</small></span>
         </a>
 
         <nav class="chapter-nav" aria-label="Chapters">
@@ -59,27 +60,27 @@
       <section class="hero" id="top">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow" data-reveal>An illustrated tour · no AI background needed</p>
+            <p class="eyebrow" data-reveal>FIELD NOTE 01 <span>·</span> THE RETRIEVAL ARCHIVE</p>
             <h1 data-reveal>
-              Same question.<br />
-              <span class="hl">Three places<br />to look.</span>
+              One archive.<br />
+              <span class="hl">Three ways<br />to search.</span>
             </h1>
             <p class="lede" data-reveal>
-              A RAG app searches before it answers. This one searches the same 48 game articles in
-              PostgreSQL, MongoDB, and Qdrant — and changes nothing else.
+              One question travels through the same 48-game collection into PostgreSQL, MongoDB,
+              and Qdrant. The corpus and embeddings stay fixed; only the storage engine changes.
             </p>
             <div class="hero-actions" data-reveal>
-              <a class="btn" href="#loop">Start the tour ↓</a>
-              <a class="btn secondary" href="#live">Run a live query</a>
+              <a class="btn" href="#loop">Open the field notes ↓</a>
+              <a class="btn secondary" href="#live">Compare retrieval</a>
             </div>
             <p class="hero-note" data-reveal>
-              Sample data works offline · no LLM in v1: answers quote their sources
+              ARCHIVE 048 <span>·</span> LOCAL SEARCH STUDY <span>·</span> NO LLM GENERATION
             </p>
             <ul class="hero-stats" data-reveal>
-              <li><strong>48</strong><span>articles</span></li>
-              <li><strong>2,258</strong><span>chunks</span></li>
-              <li><strong>384</strong><span>numbers each</span></li>
-              <li><strong>3</strong><span>stores</span></li>
+              <li><strong>48</strong><span>game articles</span></li>
+              <li><strong>2,258</strong><span>search chunks</span></li>
+              <li><strong>384</strong><span>dimensions</span></li>
+              <li><strong>03</strong><span>stores</span></li>
             </ul>
           </div>
 
@@ -87,80 +88,80 @@
             <svg viewBox="0 0 560 480" fill="none">
               <defs>
                 <pattern id="hero-dots" width="18" height="18" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1.2" fill="#c9bda9" />
+                  <circle cx="2" cy="2" r="1.2" fill="#a7a2a0" />
                 </pattern>
               </defs>
               <rect x="28" y="150" width="504" height="280" rx="24" fill="url(#hero-dots)" opacity=".55" />
-              <ellipse cx="280" cy="430" rx="238" ry="26" fill="#ddd3c5" opacity=".55" />
+              <ellipse cx="280" cy="430" rx="238" ry="26" fill="#dedbd2" opacity=".55" />
 
               <g transform="translate(150 34)">
-                <rect x="0" y="0" width="260" height="82" rx="14" fill="#fbf6ee" stroke="#1d1b18" stroke-width="2.5" />
-                <circle cx="27" cy="28" r="10" stroke="#1d1b18" stroke-width="2.2" />
-                <path d="m35 36 8 8" stroke="#1d1b18" stroke-width="2.2" stroke-linecap="round" />
+                <rect x="0" y="0" width="260" height="82" rx="14" fill="#fffef9" stroke="#111111" stroke-width="2.5" />
+                <circle cx="27" cy="28" r="10" stroke="#111111" stroke-width="2.2" />
+                <path d="m35 36 8 8" stroke="#111111" stroke-width="2.2" stroke-linecap="round" />
                 <text x="48" y="28" class="art-title">Which games did</text>
                 <text x="48" y="46" class="art-title">Nintendo develop?</text>
-                <text x="48" y="65" class="art-mono art-muted">natural language · no syntax</text>
+                <text x="48" y="65" class="art-mono art-muted">QUERY CARD · 001</text>
               </g>
-              <path d="M280 126v54" stroke="#1d1b18" stroke-width="2" stroke-dasharray="5 5" />
-              <path d="m273 174 7 8 7-8" stroke="#1d1b18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M280 126v54" stroke="#111111" stroke-width="2" stroke-dasharray="5 5" />
+              <path d="m273 174 7 8 7-8" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 
               <g class="shelf">
-                <polygon points="35,205 55,185 200,185 180,205" fill="#fbf6ee" stroke="#1d1b18" stroke-width="2.5" stroke-linejoin="round" />
-                <rect x="35" y="205" width="145" height="170" fill="#f9f2e8" stroke="#1d1b18" stroke-width="2.5" />
-                <polygon points="180,205 200,185 200,355 180,375" fill="#efe4d4" stroke="#1d1b18" stroke-width="2.5" stroke-linejoin="round" />
-                <path d="M35 262h145M35 318h145" stroke="#1d1b18" stroke-width="2" />
-                <rect x="51" y="215" width="22" height="40" rx="2" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="78" y="221" width="19" height="34" rx="2" fill="#ffd447" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="102" y="211" width="26" height="44" rx="2" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="133" y="223" width="20" height="32" rx="2" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="51" y="270" width="27" height="41" rx="2" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="83" y="276" width="21" height="35" rx="2" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="109" y="266" width="25" height="45" rx="2" fill="#ffd447" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="51" y="326" width="23" height="38" rx="2" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="79" y="332" width="27" height="32" rx="2" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="111" y="322" width="20" height="42" rx="2" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
+                <polygon points="35,205 55,185 200,185 180,205" fill="#fffef9" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+                <rect x="35" y="205" width="145" height="170" fill="#f7f4eb" stroke="#111111" stroke-width="2.5" />
+                <polygon points="180,205 200,185 200,355 180,375" fill="#ece8dc" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M35 262h145M35 318h145" stroke="#111111" stroke-width="2" />
+                <rect x="51" y="215" width="22" height="40" rx="2" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                <rect x="78" y="221" width="19" height="34" rx="2" fill="#cfff3f" stroke="#111111" stroke-width="1.6" />
+                <rect x="102" y="211" width="26" height="44" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="133" y="223" width="20" height="32" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="51" y="270" width="27" height="41" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="83" y="276" width="21" height="35" rx="2" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                <rect x="109" y="266" width="25" height="45" rx="2" fill="#cfff3f" stroke="#111111" stroke-width="1.6" />
+                <rect x="51" y="326" width="23" height="38" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="79" y="332" width="27" height="32" rx="2" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                <rect x="111" y="322" width="20" height="42" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
                 <text x="107" y="174" text-anchor="middle" class="art-mono art-muted">pgvector</text>
-                <circle cx="48" cy="400" r="5" fill="#3567e8" stroke="#1d1b18" stroke-width="1.5" />
+                <circle cx="48" cy="400" r="5" fill="#3567e8" stroke="#111111" stroke-width="1.5" />
                 <text x="60" y="404" class="art-title">POSTGRES</text>
               </g>
 
               <g class="shelf">
-                <polygon points="207,205 227,185 372,185 352,205" fill="#fbf6ee" stroke="#1d1b18" stroke-width="2.5" stroke-linejoin="round" />
-                <rect x="207" y="205" width="145" height="170" fill="#f9f2e8" stroke="#1d1b18" stroke-width="2.5" />
-                <polygon points="352,205 372,185 372,355 352,375" fill="#efe4d4" stroke="#1d1b18" stroke-width="2.5" stroke-linejoin="round" />
-                <path d="M207 262h145M207 318h145" stroke="#1d1b18" stroke-width="2" />
-                <rect x="223" y="215" width="22" height="40" rx="2" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="250" y="221" width="19" height="34" rx="2" fill="#ffd447" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="274" y="211" width="26" height="44" rx="2" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="305" y="223" width="20" height="32" rx="2" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="223" y="270" width="27" height="41" rx="2" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="255" y="276" width="21" height="35" rx="2" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="281" y="266" width="25" height="45" rx="2" fill="#ffd447" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="223" y="326" width="23" height="38" rx="2" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="251" y="332" width="27" height="32" rx="2" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="283" y="322" width="20" height="42" rx="2" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
+                <polygon points="207,205 227,185 372,185 352,205" fill="#fffef9" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+                <rect x="207" y="205" width="145" height="170" fill="#f7f4eb" stroke="#111111" stroke-width="2.5" />
+                <polygon points="352,205 372,185 372,355 352,375" fill="#ece8dc" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M207 262h145M207 318h145" stroke="#111111" stroke-width="2" />
+                <rect x="223" y="215" width="22" height="40" rx="2" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                <rect x="250" y="221" width="19" height="34" rx="2" fill="#cfff3f" stroke="#111111" stroke-width="1.6" />
+                <rect x="274" y="211" width="26" height="44" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="305" y="223" width="20" height="32" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="223" y="270" width="27" height="41" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="255" y="276" width="21" height="35" rx="2" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                <rect x="281" y="266" width="25" height="45" rx="2" fill="#cfff3f" stroke="#111111" stroke-width="1.6" />
+                <rect x="223" y="326" width="23" height="38" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="251" y="332" width="27" height="32" rx="2" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                <rect x="283" y="322" width="20" height="42" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
                 <text x="279" y="174" text-anchor="middle" class="art-mono art-muted">Atlas Local</text>
-                <circle cx="220" cy="400" r="5" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.5" />
+                <circle cx="220" cy="400" r="5" fill="#ff3f88" stroke="#111111" stroke-width="1.5" />
                 <text x="232" y="404" class="art-title">MONGO</text>
               </g>
 
               <g class="shelf">
-                <polygon points="379,205 399,185 544,185 524,205" fill="#fbf6ee" stroke="#1d1b18" stroke-width="2.5" stroke-linejoin="round" />
-                <rect x="379" y="205" width="145" height="170" fill="#f9f2e8" stroke="#1d1b18" stroke-width="2.5" />
-                <polygon points="524,205 544,185 544,355 524,375" fill="#efe4d4" stroke="#1d1b18" stroke-width="2.5" stroke-linejoin="round" />
-                <path d="M379 262h145M379 318h145" stroke="#1d1b18" stroke-width="2" />
-                <rect x="395" y="215" width="22" height="40" rx="2" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="422" y="221" width="19" height="34" rx="2" fill="#ffd447" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="446" y="211" width="26" height="44" rx="2" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="477" y="223" width="20" height="32" rx="2" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="395" y="270" width="27" height="41" rx="2" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="427" y="276" width="21" height="35" rx="2" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="453" y="266" width="25" height="45" rx="2" fill="#ffd447" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="395" y="326" width="23" height="38" rx="2" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="423" y="332" width="27" height="32" rx="2" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                <rect x="455" y="322" width="20" height="42" rx="2" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
+                <polygon points="379,205 399,185 544,185 524,205" fill="#fffef9" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+                <rect x="379" y="205" width="145" height="170" fill="#f7f4eb" stroke="#111111" stroke-width="2.5" />
+                <polygon points="524,205 544,185 544,355 524,375" fill="#ece8dc" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M379 262h145M379 318h145" stroke="#111111" stroke-width="2" />
+                <rect x="395" y="215" width="22" height="40" rx="2" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                <rect x="422" y="221" width="19" height="34" rx="2" fill="#cfff3f" stroke="#111111" stroke-width="1.6" />
+                <rect x="446" y="211" width="26" height="44" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="477" y="223" width="20" height="32" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="395" y="270" width="27" height="41" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="427" y="276" width="21" height="35" rx="2" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                <rect x="453" y="266" width="25" height="45" rx="2" fill="#cfff3f" stroke="#111111" stroke-width="1.6" />
+                <rect x="395" y="326" width="23" height="38" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                <rect x="423" y="332" width="27" height="32" rx="2" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                <rect x="455" y="322" width="20" height="42" rx="2" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
                 <text x="451" y="174" text-anchor="middle" class="art-mono art-muted">points + payload</text>
-                <circle cx="392" cy="400" r="5" fill="#d43a72" stroke="#1d1b18" stroke-width="1.5" />
+                <circle cx="392" cy="400" r="5" fill="#cfff3f" stroke="#111111" stroke-width="1.5" />
                 <text x="404" y="404" class="art-title">QDRANT</text>
               </g>
 
@@ -169,6 +170,8 @@
                 <path d="M476 250h10M481 245v10" />
                 <path d="M65 320h9M69.5 315.5v9" />
               </g>
+              <rect x="102" y="442" width="356" height="25" rx="2" fill="#cfff3f" stroke="#111111" stroke-width="1.4" />
+              <text x="280" y="459" text-anchor="middle" class="art-mono art-title">ONE CORPUS / SAME VECTOR / THREE ADAPTERS</text>
             </svg>
           </div>
         </div>
@@ -438,18 +441,18 @@
             <div class="tour-stage">
               <div class="meaning-stage" aria-hidden="true">
                 <svg class="meaning-map" viewBox="0 0 520 340" fill="none">
-                  <ellipse class="map-cluster cluster-green" cx="150" cy="112" rx="100" ry="68" transform="rotate(-8 150 112)" />
+                  <ellipse class="map-cluster cluster-orange" cx="150" cy="112" rx="100" ry="68" transform="rotate(-8 150 112)" />
                   <ellipse class="map-cluster cluster-blue" cx="405" cy="128" rx="82" ry="58" />
                   <ellipse class="map-cluster cluster-pink" cx="265" cy="262" rx="88" ry="40" />
 
                   <g class="map-body">
-                    <circle class="map-dot dot-green" cx="92" cy="82" r="7" />
+                    <circle class="map-dot dot-orange" cx="92" cy="82" r="7" />
                     <text x="103" y="86" class="map-label">Mario</text>
-                    <circle class="map-dot dot-green" cx="145" cy="62" r="7" />
+                    <circle class="map-dot dot-orange" cx="145" cy="62" r="7" />
                     <text x="156" y="66" class="map-label">Zelda</text>
-                    <circle class="map-dot dot-green" cx="100" cy="140" r="7" />
+                    <circle class="map-dot dot-orange" cx="100" cy="140" r="7" />
                     <text x="111" y="144" class="map-label">Animal Crossing</text>
-                    <circle class="map-dot dot-green" cx="168" cy="145" r="7" />
+                    <circle class="map-dot dot-orange" cx="168" cy="145" r="7" />
                     <text x="179" y="149" class="map-label">Donkey Kong</text>
 
                     <circle class="map-dot dot-blue" cx="390" cy="102" r="7" />
@@ -466,15 +469,15 @@
                   </g>
 
                   <g class="map-query">
-                    <path d="M247 55 256 63 265 55 274 63 283 55" stroke="#1d1b18" stroke-width="2" stroke-linejoin="round" />
-                    <path d="M257 68 253 92 261 92 257 68Z" fill="#1d1b18" />
-                    <path d="M257 92 92 82M257 92 145 62M257 92 100 140" stroke="#1d1b18" stroke-width="1.4" stroke-dasharray="4 5" opacity=".55" />
-                    <rect x="292" y="42" width="126" height="30" rx="8" fill="#fff0b8" stroke="#1d1b18" stroke-width="1.6" />
+                    <path d="M247 55 256 63 265 55 274 63 283 55" stroke="#111111" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M257 68 253 92 261 92 257 68Z" fill="#111111" />
+                    <path d="M257 92 92 82M257 92 145 62M257 92 100 140" stroke="#111111" stroke-width="1.4" stroke-dasharray="4 5" opacity=".55" />
+                    <rect x="292" y="42" width="126" height="30" rx="8" fill="#eefdb6" stroke="#111111" stroke-width="1.6" />
                     <text x="303" y="61" class="map-label">your question</text>
                   </g>
 
                   <g class="map-axis">
-                    <path d="M430 312h58M430 312v-42" stroke="#6b6459" stroke-width="1.4" stroke-linecap="round" />
+                    <path d="M430 312h58M430 312v-42" stroke="#68656b" stroke-width="1.4" stroke-linecap="round" />
                     <text x="488" y="328" text-anchor="end" class="map-label muted">cartoon map</text>
                   </g>
                 </svg>
@@ -485,27 +488,27 @@
                     <span>384 numbers</span>
                   </div>
                   <svg viewBox="0 0 200 116" fill="none">
-                    <g stroke="#1d1b18" stroke-width="1">
+                    <g stroke="#111111" stroke-width="1">
                       <rect x="8" y="58" width="6" height="42" fill="#3567e8" />
-                      <rect x="17" y="44" width="6" height="56" fill="#0f8a5f" />
-                      <rect x="26" y="70" width="6" height="30" fill="#d43a72" />
-                      <rect x="35" y="34" width="6" height="66" fill="#ffd447" />
+                      <rect x="17" y="44" width="6" height="56" fill="#ff3f88" />
+                      <rect x="26" y="70" width="6" height="30" fill="#ff3f88" />
+                      <rect x="35" y="34" width="6" height="66" fill="#cfff3f" />
                       <rect x="44" y="54" width="6" height="46" fill="#3567e8" />
-                      <rect x="53" y="22" width="6" height="78" fill="#0f8a5f" />
-                      <rect x="62" y="62" width="6" height="38" fill="#d43a72" />
-                      <rect x="71" y="40" width="6" height="60" fill="#ffd447" />
+                      <rect x="53" y="22" width="6" height="78" fill="#ff3f88" />
+                      <rect x="62" y="62" width="6" height="38" fill="#ff3f88" />
+                      <rect x="71" y="40" width="6" height="60" fill="#cfff3f" />
                       <rect x="80" y="16" width="6" height="84" fill="#3567e8" />
-                      <rect x="89" y="50" width="6" height="50" fill="#0f8a5f" />
-                      <rect x="98" y="68" width="6" height="32" fill="#d43a72" />
-                      <rect x="107" y="30" width="6" height="70" fill="#ffd447" />
+                      <rect x="89" y="50" width="6" height="50" fill="#ff3f88" />
+                      <rect x="98" y="68" width="6" height="32" fill="#ff3f88" />
+                      <rect x="107" y="30" width="6" height="70" fill="#cfff3f" />
                       <rect x="116" y="46" width="6" height="54" fill="#3567e8" />
-                      <rect x="125" y="60" width="6" height="40" fill="#0f8a5f" />
-                      <rect x="134" y="24" width="6" height="76" fill="#d43a72" />
-                      <rect x="143" y="38" width="6" height="62" fill="#ffd447" />
+                      <rect x="125" y="60" width="6" height="40" fill="#ff3f88" />
+                      <rect x="134" y="24" width="6" height="76" fill="#ff3f88" />
+                      <rect x="143" y="38" width="6" height="62" fill="#cfff3f" />
                       <rect x="152" y="56" width="6" height="44" fill="#3567e8" />
-                      <rect x="161" y="28" width="6" height="72" fill="#0f8a5f" />
-                      <rect x="170" y="64" width="6" height="36" fill="#d43a72" />
-                      <rect x="179" y="48" width="6" height="52" fill="#ffd447" />
+                      <rect x="161" y="28" width="6" height="72" fill="#ff3f88" />
+                      <rect x="170" y="64" width="6" height="36" fill="#ff3f88" />
+                      <rect x="179" y="48" width="6" height="52" fill="#cfff3f" />
                     </g>
                     <text x="8" y="12" class="map-label muted">[0.12, −0.04, 0.88, …]</text>
                   </svg>
@@ -640,14 +643,14 @@
               <p class="store-sub">A purpose-built vector engine.</p>
               <div class="mini-canvas">
                 <svg class="mini-points" viewBox="0 0 220 130" fill="none" aria-hidden="true">
-                  <ellipse cx="106" cy="68" rx="76" ry="44" stroke="#d43a72" stroke-width="1.4" stroke-dasharray="4 5" />
-                  <circle cx="70" cy="52" r="8" fill="#ffd447" stroke="#1d1b18" stroke-width="1.6" />
-                  <circle cx="112" cy="38" r="8" fill="#3567e8" stroke="#1d1b18" stroke-width="1.6" />
-                  <circle cx="150" cy="62" r="8" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.6" />
-                  <circle cx="104" cy="88" r="8" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
-                  <circle cx="64" cy="92" r="8" fill="#fbf6ee" stroke="#1d1b18" stroke-width="1.6" />
-                  <path d="M70 52 112 38 150 62 104 88 64 92Z" stroke="#1d1b18" stroke-width="1" stroke-dasharray="3 4" opacity=".55" />
-                  <rect x="132" y="92" width="62" height="22" rx="6" fill="#ffd9e6" stroke="#1d1b18" stroke-width="1.4" />
+                  <ellipse cx="106" cy="68" rx="76" ry="44" stroke="#ff3f88" stroke-width="1.4" stroke-dasharray="4 5" />
+                  <circle cx="70" cy="52" r="8" fill="#cfff3f" stroke="#111111" stroke-width="1.6" />
+                  <circle cx="112" cy="38" r="8" fill="#3567e8" stroke="#111111" stroke-width="1.6" />
+                  <circle cx="150" cy="62" r="8" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                  <circle cx="104" cy="88" r="8" fill="#ff3f88" stroke="#111111" stroke-width="1.6" />
+                  <circle cx="64" cy="92" r="8" fill="#fffef9" stroke="#111111" stroke-width="1.6" />
+                  <path d="M70 52 112 38 150 62 104 88 64 92Z" stroke="#111111" stroke-width="1" stroke-dasharray="3 4" opacity=".55" />
+                  <rect x="132" y="92" width="62" height="22" rx="6" fill="#ffd6e6" stroke="#111111" stroke-width="1.4" />
                   <text x="141" y="107" class="map-label">payload</text>
                 </svg>
                 <span class="mini-caption">points + payload · filters inside the search</span>
@@ -841,81 +844,81 @@
                     seeded offline into all three stores.
                   </desc>
 
-                  <rect x="110" y="8" width="180" height="48" rx="9" fill="#fbf6ee" stroke="#1d1b18" stroke-width="2" />
+                  <rect x="110" y="8" width="180" height="48" rx="9" fill="#fffef9" stroke="#111111" stroke-width="2" />
                   <text x="200" y="27" text-anchor="middle" class="sys-title">Browser · showcase</text>
                   <text x="200" y="42" text-anchor="middle" class="sys-sub">3 requests · 2.5 s timeout</text>
 
-                  <path d="M200 56v24" stroke="#1d1b18" stroke-width="1.8" />
-                  <path d="m195 80 5 7 5-7" stroke="#1d1b18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M200 56v24" stroke="#111111" stroke-width="1.8" />
+                  <path d="m195 80 5 7 5-7" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                   <text x="210" y="72" class="sys-sub">3 calls</text>
 
-                  <rect x="10" y="88" width="380" height="132" rx="10" stroke="#c9bda9" stroke-width="1.4" stroke-dasharray="5 5" />
+                  <rect x="10" y="88" width="380" height="132" rx="10" stroke="#a7a2a0" stroke-width="1.4" stroke-dasharray="5 5" />
                   <text x="22" y="102" class="sys-tag">One API image × 3</text>
 
                   <g>
-                    <rect x="16" y="110" width="116" height="98" rx="8" fill="#fbf6ee" stroke="#1d1b18" stroke-width="1.6" />
-                    <circle cx="28" cy="126" r="4.5" fill="#3567e8" stroke="#1d1b18" stroke-width="1" />
+                    <rect x="16" y="110" width="116" height="98" rx="8" fill="#fffef9" stroke="#111111" stroke-width="1.6" />
+                    <circle cx="28" cy="126" r="4.5" fill="#3567e8" stroke="#111111" stroke-width="1" />
                     <text x="38" y="129" class="sys-title">API :3001</text>
                     <text x="28" y="143" class="sys-sub">STORE=postgres</text>
-                    <path d="M28 150h88" stroke="#ddd3c5" stroke-width="1" />
+                    <path d="M28 150h88" stroke="#dedbd2" stroke-width="1" />
                     <text x="28" y="164" class="sys-label">http · Zod</text>
                     <text x="28" y="176" class="sys-label">core · 384d</text>
                     <text x="28" y="188" class="sys-label">adapter</text>
                   </g>
 
                   <g>
-                    <rect x="144" y="110" width="116" height="98" rx="8" fill="#fbf6ee" stroke="#1d1b18" stroke-width="1.6" />
-                    <circle cx="156" cy="126" r="4.5" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1" />
+                    <rect x="144" y="110" width="116" height="98" rx="8" fill="#fffef9" stroke="#111111" stroke-width="1.6" />
+                    <circle cx="156" cy="126" r="4.5" fill="#ff3f88" stroke="#111111" stroke-width="1" />
                     <text x="166" y="129" class="sys-title">API :3002</text>
                     <text x="156" y="143" class="sys-sub">STORE=mongo</text>
-                    <path d="M156 150h88" stroke="#ddd3c5" stroke-width="1" />
+                    <path d="M156 150h88" stroke="#dedbd2" stroke-width="1" />
                     <text x="156" y="164" class="sys-label">http · Zod</text>
                     <text x="156" y="176" class="sys-label">core · 384d</text>
                     <text x="156" y="188" class="sys-label">adapter</text>
                   </g>
 
                   <g>
-                    <rect x="272" y="110" width="116" height="98" rx="8" fill="#fbf6ee" stroke="#1d1b18" stroke-width="1.6" />
-                    <circle cx="284" cy="126" r="4.5" fill="#d43a72" stroke="#1d1b18" stroke-width="1" />
+                    <rect x="272" y="110" width="116" height="98" rx="8" fill="#fffef9" stroke="#111111" stroke-width="1.6" />
+                    <circle cx="284" cy="126" r="4.5" fill="#ff3f88" stroke="#111111" stroke-width="1" />
                     <text x="294" y="129" class="sys-title">API :3003</text>
                     <text x="284" y="143" class="sys-sub">STORE=qdrant</text>
-                    <path d="M284 150h88" stroke="#ddd3c5" stroke-width="1" />
+                    <path d="M284 150h88" stroke="#dedbd2" stroke-width="1" />
                     <text x="284" y="164" class="sys-label">http · Zod</text>
                     <text x="284" y="176" class="sys-label">core · 384d</text>
                     <text x="284" y="188" class="sys-label">adapter</text>
                   </g>
 
-                  <path d="M74 208v20M202 208v20M330 208v20" stroke="#1d1b18" stroke-width="1.8" />
-                  <path d="m69 224 5 7 5-7M197 224l5 7 5-7M325 224l5 7 5-7" stroke="#1d1b18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M74 208v20M202 208v20M330 208v20" stroke="#111111" stroke-width="1.8" />
+                  <path d="m69 224 5 7 5-7M197 224l5 7 5-7M325 224l5 7 5-7" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 
                   <g>
-                    <rect x="16" y="236" width="116" height="68" rx="9" fill="#fbf6ee" stroke="#3567e8" stroke-width="1.8" />
-                    <circle cx="28" cy="256" r="5" fill="#3567e8" stroke="#1d1b18" stroke-width="1.2" />
+                    <rect x="16" y="236" width="116" height="68" rx="9" fill="#fffef9" stroke="#3567e8" stroke-width="1.8" />
+                    <circle cx="28" cy="256" r="5" fill="#3567e8" stroke="#111111" stroke-width="1.2" />
                     <text x="40" y="260" class="sys-title">PostgreSQL</text>
                     <text x="28" y="278" class="sys-sub">pgvector · cosine</text>
                     <text x="28" y="292" class="sys-sub">port 5432</text>
                   </g>
 
                   <g>
-                    <rect x="144" y="236" width="116" height="68" rx="9" fill="#fbf6ee" stroke="#0f8a5f" stroke-width="1.8" />
-                    <circle cx="156" cy="256" r="5" fill="#0f8a5f" stroke="#1d1b18" stroke-width="1.2" />
+                    <rect x="144" y="236" width="116" height="68" rx="9" fill="#fffef9" stroke="#ff3f88" stroke-width="1.8" />
+                    <circle cx="156" cy="256" r="5" fill="#ff3f88" stroke="#111111" stroke-width="1.2" />
                     <text x="168" y="260" class="sys-title">MongoDB</text>
                     <text x="156" y="278" class="sys-sub">Atlas · vector</text>
                     <text x="156" y="292" class="sys-sub">port 27017</text>
                   </g>
 
                   <g>
-                    <rect x="272" y="236" width="116" height="68" rx="9" fill="#fbf6ee" stroke="#d43a72" stroke-width="1.8" />
-                    <circle cx="284" cy="256" r="5" fill="#d43a72" stroke="#1d1b18" stroke-width="1.2" />
+                    <rect x="272" y="236" width="116" height="68" rx="9" fill="#fffef9" stroke="#ff3f88" stroke-width="1.8" />
+                    <circle cx="284" cy="256" r="5" fill="#ff3f88" stroke="#111111" stroke-width="1.2" />
                     <text x="296" y="260" class="sys-title">Qdrant</text>
                     <text x="284" y="278" class="sys-sub">cosine · payload</text>
                     <text x="284" y="292" class="sys-sub">port 6333</text>
                   </g>
 
-                  <path d="M74 356V312M202 356V312M330 356V312" stroke="#6b6459" stroke-width="1.4" stroke-dasharray="4 4" />
-                  <path d="m69 314 5-7 5 7M197 314l5-7 5 7M325 314l5-7 5 7" stroke="#6b6459" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M74 356V312M202 356V312M330 356V312" stroke="#68656b" stroke-width="1.4" stroke-dasharray="4 4" />
+                  <path d="m69 314 5-7 5 7M197 314l5-7 5 7M325 314l5-7 5 7" stroke="#68656b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
 
-                  <rect x="10" y="356" width="380" height="64" rx="9" fill="#f9f2e8" stroke="#c9bda9" stroke-width="1.4" stroke-dasharray="5 5" />
+                  <rect x="10" y="356" width="380" height="64" rx="9" fill="#f7f4eb" stroke="#a7a2a0" stroke-width="1.4" stroke-dasharray="5 5" />
                   <text x="22" y="372" class="sys-tag">Offline seed</text>
                   <text x="200" y="391" text-anchor="middle" class="sys-label">corpus/games.jsonl → chunk → embed</text>
                   <text x="200" y="405" text-anchor="middle" class="sys-sub">reset + upsert into each store</text>
@@ -954,62 +957,62 @@
                     sample and shows Offline.
                   </desc>
 
-                  <rect x="12" y="8" width="100" height="44" rx="8" fill="#fbf6ee" stroke="#1d1b18" stroke-width="1.8" />
+                  <rect x="12" y="8" width="100" height="44" rx="8" fill="#fffef9" stroke="#111111" stroke-width="1.8" />
                   <text x="62" y="27" text-anchor="middle" class="sys-title">Browser</text>
                   <text x="62" y="41" text-anchor="middle" class="sys-sub">showcase</text>
 
-                  <rect x="144" y="8" width="112" height="44" rx="8" fill="#fbf6ee" stroke="#1d1b18" stroke-width="1.8" />
+                  <rect x="144" y="8" width="112" height="44" rx="8" fill="#fffef9" stroke="#111111" stroke-width="1.8" />
                   <text x="200" y="27" text-anchor="middle" class="sys-title">API ×3</text>
                   <text x="200" y="41" text-anchor="middle" class="sys-sub">one per store</text>
 
-                  <rect x="286" y="8" width="104" height="44" rx="8" fill="#fbf6ee" stroke="#1d1b18" stroke-width="1.8" />
+                  <rect x="286" y="8" width="104" height="44" rx="8" fill="#fffef9" stroke="#111111" stroke-width="1.8" />
                   <text x="338" y="27" text-anchor="middle" class="sys-title">Store</text>
                   <text x="338" y="41" text-anchor="middle" class="sys-sub">pg · mongo · qdrant</text>
 
-                  <path d="M62 52v240M200 52v240M338 52v240" stroke="#c9bda9" stroke-width="1.4" stroke-dasharray="4 5" />
+                  <path d="M62 52v240M200 52v240M338 52v240" stroke="#a7a2a0" stroke-width="1.4" stroke-dasharray="4 5" />
 
-                  <path d="M62 86h130" stroke="#1d1b18" stroke-width="1.8" />
-                  <path d="m192 81 8 5-8 5Z" fill="#1d1b18" />
-                  <circle cx="80" cy="74" r="7" fill="#1d1b18" />
+                  <path d="M62 86h130" stroke="#111111" stroke-width="1.8" />
+                  <path d="m192 81 8 5-8 5Z" fill="#111111" />
+                  <circle cx="80" cy="74" r="7" fill="#111111" />
                   <text x="80" y="77" text-anchor="middle" class="sys-num">1</text>
                   <text x="92" y="77" class="sys-label">POST /search ×3</text>
                   <text x="131" y="100" text-anchor="middle" class="sys-sub">parallel · 2.5 s timeout</text>
 
-                  <path d="M200 110h34v14h-34" stroke="#1d1b18" stroke-width="1.6" />
-                  <path d="M207 120 200 124l7 4Z" fill="#1d1b18" />
+                  <path d="M200 110h34v14h-34" stroke="#111111" stroke-width="1.6" />
+                  <path d="M207 120 200 124l7 4Z" fill="#111111" />
                   <text x="242" y="116" class="sys-label">validate + embed</text>
                   <text x="242" y="128" class="sys-sub">384d, same model</text>
 
-                  <path d="M200 152h130" stroke="#1d1b18" stroke-width="1.8" />
-                  <path d="m330 147 8 5-8 5Z" fill="#1d1b18" />
-                  <circle cx="236" cy="140" r="7" fill="#1d1b18" />
+                  <path d="M200 152h130" stroke="#111111" stroke-width="1.8" />
+                  <path d="m330 147 8 5-8 5Z" fill="#111111" />
+                  <circle cx="236" cy="140" r="7" fill="#111111" />
                   <text x="236" y="143" text-anchor="middle" class="sys-num">2</text>
                   <text x="248" y="143" class="sys-label">vector search</text>
                   <text x="248" y="164" class="sys-sub">topK 3 · native filters</text>
 
-                  <path d="M338 190H208" stroke="#1d1b18" stroke-width="1.8" stroke-dasharray="4 4" />
-                  <path d="M208 185l-8 5 8 5Z" fill="#1d1b18" />
-                  <circle cx="236" cy="178" r="7" fill="#1d1b18" />
+                  <path d="M338 190H208" stroke="#111111" stroke-width="1.8" stroke-dasharray="4 4" />
+                  <path d="M208 185l-8 5 8 5Z" fill="#111111" />
+                  <circle cx="236" cy="178" r="7" fill="#111111" />
                   <text x="236" y="181" text-anchor="middle" class="sys-num">3</text>
                   <text x="248" y="181" class="sys-label">top 3 hits</text>
                   <text x="248" y="202" class="sys-sub">native scores</text>
 
-                  <path d="M200 228H70" stroke="#1d1b18" stroke-width="1.8" stroke-dasharray="4 4" />
-                  <path d="M70 223l-8 5 8 5Z" fill="#1d1b18" />
-                  <circle cx="120" cy="216" r="7" fill="#1d1b18" />
+                  <path d="M200 228H70" stroke="#111111" stroke-width="1.8" stroke-dasharray="4 4" />
+                  <path d="M70 223l-8 5 8 5Z" fill="#111111" />
+                  <circle cx="120" cy="216" r="7" fill="#111111" />
                   <text x="120" y="219" text-anchor="middle" class="sys-num">4</text>
                   <text x="132" y="219" class="sys-label">JSON + store</text>
                   <text x="131" y="240" text-anchor="middle" class="sys-sub">one response per store</text>
 
-                  <path d="M62 250h34v14h-34" stroke="#1d1b18" stroke-width="1.6" />
-                  <path d="M69 260 62 264l7 4Z" fill="#1d1b18" />
-                  <circle cx="104" cy="253" r="7" fill="#1d1b18" />
+                  <path d="M62 250h34v14h-34" stroke="#111111" stroke-width="1.6" />
+                  <path d="M69 260 62 264l7 4Z" fill="#111111" />
+                  <circle cx="104" cy="253" r="7" fill="#111111" />
                   <text x="104" y="256" text-anchor="middle" class="sys-num">5</text>
                   <text x="116" y="256" class="sys-label">render + compare</text>
                   <text x="116" y="268" class="sys-sub">same #1 · top-3 overlap</text>
 
-                  <rect x="10" y="300" width="380" height="112" rx="9" fill="#ffd9e6" fill-opacity=".18" stroke="#d43a72" stroke-width="1.4" stroke-dasharray="5 5" />
-                  <circle cx="26" cy="318" r="7" fill="#1d1b18" />
+                  <rect x="10" y="300" width="380" height="112" rx="9" fill="#ffd6e6" fill-opacity=".18" stroke="#ff3f88" stroke-width="1.4" stroke-dasharray="5 5" />
+                  <circle cx="26" cy="318" r="7" fill="#111111" />
                   <text x="26" y="321" text-anchor="middle" class="sys-num">6</text>
                   <text x="38" y="321" class="sys-tag">Fallback</text>
                   <text x="24" y="342" class="sys-label">timeout over 2.5 s or wrong store</text>
@@ -1072,14 +1075,14 @@ pnpm stack:down  # stop the stack</code></pre>
       <div class="wrap footer-top">
         <div class="footer-brand">
           <svg class="cabinet" viewBox="0 0 64 80" fill="none" aria-hidden="true">
-            <rect x="6" y="4" width="52" height="72" rx="7" fill="#fbf6ee" stroke="#1d1b18" stroke-width="2.5" />
-            <rect x="13" y="11" width="38" height="27" rx="3" fill="#1d1b18" />
-            <rect x="17" y="16" width="16" height="4" rx="1" fill="#3567e8" />
-            <rect x="17" y="24" width="25" height="4" rx="1" fill="#0f8a5f" />
-            <rect x="17" y="32" width="12" height="3" rx="1" fill="#d43a72" />
-            <circle cx="22" cy="52" r="4" fill="#ffd447" stroke="#1d1b18" stroke-width="1.6" />
-            <rect x="31" y="47" width="20" height="9" rx="2" fill="#efe4d4" stroke="#1d1b18" stroke-width="1.4" />
-            <circle cx="49" cy="63" r="4" fill="#d43a72" stroke="#1d1b18" stroke-width="1.6" />
+            <rect x="6" y="4" width="52" height="72" rx="2" fill="#fffef9" stroke="#111111" stroke-width="2.5" />
+            <rect x="12" y="11" width="40" height="12" fill="#111111" />
+            <text x="17" y="20" fill="#cfff3f" font-family="monospace" font-size="7" font-weight="700">ARCHIVE</text>
+            <path d="M12 29h40M12 43h40M12 57h40" stroke="#a7a2a0" stroke-width="1.4" />
+            <path d="M16 34h18M16 48h23M16 62h16" stroke="#39383b" stroke-width="2" stroke-linecap="square" />
+            <rect x="42" y="31" width="7" height="8" fill="#3567e8" />
+            <rect x="42" y="45" width="7" height="8" fill="#ff3f88" />
+            <rect x="42" y="59" width="7" height="8" fill="#cfff3f" />
           </svg>
           <div>
             <p class="footer-mark">rag<span>:</span>three<span>:</span>ways</p>
