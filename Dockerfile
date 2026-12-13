@@ -38,7 +38,7 @@ COPY --from=build /app/corpus ./corpus
 EXPOSE 3001
 CMD ["node", "dist/index.js"]
 
-FROM nginx:1.31.10-alpine AS showcase
+FROM nginx:1.31.11-alpine AS showcase
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/apps/showcase/dist /usr/share/nginx/html
 EXPOSE 80
