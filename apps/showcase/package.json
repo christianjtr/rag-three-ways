@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "motion": "14.14.0"
+    "motion": "15.0.2"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
